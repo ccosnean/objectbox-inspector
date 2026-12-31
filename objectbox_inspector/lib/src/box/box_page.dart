@@ -33,16 +33,14 @@ class _BoxPageState extends State<BoxPage> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   bool autoScrolled = false;
   InspectableQuery query = InspectableQuery(conditions: []);
+  List<InspectableEntity> allEntities = [];
   List<InspectableEntity> entities = [];
   List<InspectableProperty> properties = [];
 
   @override
   void initState() {
     super.initState();
-
-    properties.addAll(
-      widget.box.entityGetter.call().firstOrNull?.properties ?? [],
-    );
+    _loadEntities();
   }
 
   @override
@@ -53,15 +51,16 @@ class _BoxPageState extends State<BoxPage> {
 
   @override
   void didChangeDependencies() {
-    _fetchEntities();
-
     if (widget.selectedIds.isNotEmpty && !autoScrolled) {
+      autoScrolled = true;
       final firstSelectedId = widget.selectedIds.first;
       final selectedIdIndex = entities.indexWhere(
         (e) => e.id == firstSelectedId,
       );
 
       WidgetsBinding.instance.waitUntilFirstFrameRasterized.then((_) async {
+        if (selectedIdIndex < 1 || !controller.hasClients) return;
+
         final totalHeight = controller.position.maxScrollExtent;
         final entityHeight = totalHeight / (entities.length - 1);
         await controller.animateTo(
@@ -69,32 +68,27 @@ class _BoxPageState extends State<BoxPage> {
           duration: const Duration(milliseconds: 100),
           curve: Curves.easeInOut,
         );
-
-        autoScrolled = true;
       });
     }
 
     super.didChangeDependencies();
   }
 
-  void _fetchEntities() {
-    entities = query.execute(widget.box.entityGetter.call());
+  /// Reads the entities from the box.
+  void _loadEntities() {
+    allEntities = widget.box.entityGetter();
+    entities = query.execute(allEntities);
+    // Conditions refer to these properties, so keep them once they are known.
+    if (properties.isEmpty) {
+      properties = allEntities.firstOrNull?.properties ?? [];
+    }
   }
 
   void _onQueryChanged(InspectableQuery newQuery) {
-    setState(() => query = newQuery);
-
-    // print(
-    //   'query changed: ${query.conditions.map(
-    //         (e) => {
-    //           'property': e.property,
-    //           'operation': e.operation,
-    //           'value': e.value,
-    //         },
-    //       ).toList()}',
-    // );
-
-    _fetchEntities();
+    setState(() {
+      query = newQuery;
+      entities = query.execute(allEntities);
+    });
   }
 
   @override
@@ -112,6 +106,11 @@ class _BoxPageState extends State<BoxPage> {
         ),
         backgroundColor: cs.surface,
         actions: [
+          IconButton(
+            onPressed: () => setState(_loadEntities),
+            tooltip: 'Refresh',
+            icon: const Icon(Icons.refresh),
+          ),
           if (entities.isNotEmpty || query.conditions.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(right: 8),
@@ -164,7 +163,17 @@ class _BoxPageState extends State<BoxPage> {
                   final entity = entities[index];
                   final isSelected = widget.selectedIds.contains(entity.id);
 
-                  return EntityListTile(entity: entity, isSelected: isSelected);
+                  return EntityListTile(
+                    // Stay expanded when a refresh moves the entity.
+                    key: ValueKey(entity.id),
+                    entity: entity,
+                    isSelected: isSelected,
+                  );
+                },
+                findChildIndexCallback: (key) {
+                  final id = (key as ValueKey<int>).value;
+                  final index = entities.indexWhere((e) => e.id == id);
+                  return index == -1 ? null : index;
                 },
                 itemCount: entities.length,
               ),

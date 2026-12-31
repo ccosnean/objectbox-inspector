@@ -51,121 +51,126 @@ class _IntPropertyEditorState extends State<IntPropertyEditor> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Form(
-      key: formKey,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Material(
-            color: cs.primaryContainer,
-            borderRadius: BorderRadius.circular(12),
-            child: IconButton(
-              visualDensity: VisualDensity.compact,
-              padding: EdgeInsets.zero,
-              icon: Icon(
-                sign == -1 ? Icons.remove : Icons.add,
-                color: cs.primary,
-              ),
-              onPressed: () {
+    final row = Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Material(
+          color: cs.primaryContainer,
+          borderRadius: BorderRadius.circular(12),
+          child: IconButton(
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            icon: Icon(
+              sign == -1 ? Icons.remove : Icons.add,
+              color: cs.primary,
+            ),
+            onPressed: () {
+              setState(() {
+                sign = sign == -1 ? 1 : -1;
+              });
+
+              if (value != null) {
+                widget.onChanged(value! * sign);
+              }
+            },
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: TextFormField(
+            controller: textController,
+            maxLines: 6,
+            minLines: 1,
+            autofocus: widget.autofocus,
+            onChanged: (newValue) {
+              value = int.tryParse(newValue);
+
+              if (value != null) {
+                widget.onChanged(value! * sign);
+
                 setState(() {
-                  sign = sign == -1 ? 1 : -1;
+                  isNull = false;
                 });
+              } else if (newValue.isEmpty && widget.isNullable) {
+                widget.onChanged(null);
 
-                if (value != null) {
-                  widget.onChanged(value! * sign);
-                }
+                setState(() {
+                  isNull = true;
+                });
+              }
+            },
+            validator: (text) {
+              if (text!.isEmpty && widget.isNullable) return null;
+              return int.tryParse(text) == null ? 'Enter a valid number' : null;
+            },
+            onSaved: (newValue) {
+              if (newValue == null) {
+                return;
+              }
+
+              value = int.tryParse(newValue);
+
+              if (widget.onSubmitted != null && value != null) {
+                textController.clear();
+                widget.onSubmitted!(value! * sign);
+
+                setState(() {
+                  isNull = false;
+                });
+              }
+            },
+            decoration: InputDecoration(
+              hintText: widget.hintText,
+              border: const OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(12)),
+              ),
+            ),
+            keyboardType: const TextInputType.numberWithOptions(
+              signed: false,
+              decimal: false,
+            ),
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          ),
+        ),
+        if (widget.isNullable)
+          Padding(
+            padding: const EdgeInsets.only(left: 8),
+            child: NullableButton(
+              isNull: isNull,
+              onPressed: () {
+                textController.clear();
+                value = null;
+                widget.onChanged(null);
+                FocusScope.of(context).unfocus();
+                setState(() {
+                  isNull = true;
+                });
               },
             ),
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: TextFormField(
-              controller: textController,
-              maxLines: 6,
-              minLines: 1,
-              autofocus: widget.autofocus,
-              onChanged: (newValue) {
-                value = int.tryParse(newValue);
-
-                if (value != null) {
-                  widget.onChanged(value! * sign);
-
-                  setState(() {
-                    isNull = false;
-                  });
-                }
-              },
-              onSaved: (newValue) {
-                if (newValue == null) {
-                  return;
-                }
-
-                value = int.tryParse(newValue);
-
-                if (widget.onSubmitted != null && value != null) {
-                  textController.clear();
-                  widget.onSubmitted!(value! * sign);
-
-                  setState(() {
-                    isNull = false;
-                  });
-                }
-              },
-              decoration: InputDecoration(
-                hintText: widget.hintText,
-                border: const OutlineInputBorder(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(12),
-                  ),
-                ),
-              ),
-              keyboardType: const TextInputType.numberWithOptions(
-                signed: false,
-                decimal: false,
-              ),
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-              ],
-            ),
-          ),
-          if (widget.isNullable)
-            Padding(
-              padding: const EdgeInsets.only(left: 8),
-              child: NullableButton(
-                isNull: isNull,
+        if (widget.onSubmitted != null)
+          Padding(
+            padding: const EdgeInsets.only(left: 8),
+            child: Material(
+              color: cs.primaryContainer,
+              borderRadius: BorderRadius.circular(12),
+              child: IconButton(
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                icon: Icon(Icons.save, color: cs.primary),
                 onPressed: () {
-                  textController.clear();
-                  widget.onChanged(null);
-                  FocusScope.of(context).unfocus();
-                  setState(() {
-                    isNull = true;
-                  });
+                  formKey.currentState?.save();
                 },
               ),
             ),
-          if (widget.onSubmitted != null)
-            Padding(
-              padding: const EdgeInsets.only(left: 8),
-              child: Material(
-                color: cs.primaryContainer,
-                borderRadius: BorderRadius.circular(12),
-                child: IconButton(
-                  visualDensity: VisualDensity.compact,
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    Icons.save,
-                    color: cs.primary,
-                  ),
-                  onPressed: () {
-                    formKey.currentState?.save();
-                  },
-                ),
-              ),
-            ),
-        ],
-      ),
+          ),
+      ],
     );
+
+    // Single values belong to the form of the dialog, which validates them.
+    if (widget.onSubmitted == null) return row;
+    return Form(key: formKey, child: row);
   }
 
   @override

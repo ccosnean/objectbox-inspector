@@ -20,8 +20,11 @@ class InspectableBox<T> {
   /// representing the entities in the box.
   final EntityGetter entityGetter;
 
+  final int Function()? _entityCounter;
+  final int _maxEntities;
+
   /// The total count of entities in the box.
-  final int maxEntities;
+  int get maxEntities => _entityCounter?.call() ?? _maxEntities;
 
   /// The name of the box class (e.g. "Person", "Order").
   final String boxName;
@@ -30,11 +33,15 @@ class InspectableBox<T> {
   ///
   /// The [entityGetter] is a callback that returns the list of [InspectableEntity] objects
   /// representing the entities in the box.
-  /// The [maxEntities] represents the total count of entities in the box.
+  /// It is called again to refresh the entities.
+  /// The [entityCounter] is a callback that returns the current total count of entities
+  /// in the box. Without it, [maxEntities] is a fixed total count.
   /// The [boxName] is the name of the box class (e.g. "Person", "Order").
   InspectableBox({
     required this.entityGetter,
-    this.maxEntities = 0,
+    int Function()? entityCounter,
+    int maxEntities = 0,
     required this.boxName,
-  });
+  }) : _entityCounter = entityCounter,
+       _maxEntities = maxEntities;
 }

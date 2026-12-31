@@ -84,6 +84,38 @@ void main() {
       expect(find.text('"old"'), findsOneWidget);
     });
 
+    testWidgets('does not save an invalid number', (t) async {
+      final saved = <dynamic>[];
+      final p = prop<int>('age', 42, onChanged: saved.add);
+      await t.pumpWidget(app(PropertyRow(property: p)));
+      await t.tap(find.text('42'));
+      await t.pumpAndSettle();
+      for (final invalid in ['', '99999999999999999999']) {
+        await t.enterText(find.byType(TextFormField), invalid);
+        await t.tap(find.text('Save'));
+        await t.pumpAndSettle();
+        expect(find.text('Enter a valid number'), findsOneWidget);
+        expect(saved, isEmpty);
+      }
+      await t.enterText(find.byType(TextFormField), '7');
+      await t.tap(find.text('Save'));
+      await t.pumpAndSettle();
+      expect(saved, [7]);
+    });
+
+    testWidgets('saves an emptied nullable number as null', (t) async {
+      final saved = <dynamic>[];
+      final p = prop<int?>('age', 42, onChanged: saved.add);
+      await t.pumpWidget(app(PropertyRow(property: p)));
+      await t.tap(find.text('42'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextFormField), '');
+      await t.tap(find.text('Save'));
+      await t.pumpAndSettle();
+      expect(saved, [null]);
+      expect(find.text('null'), findsOneWidget);
+    });
+
     testWidgets('read-only properties cannot be edited', (t) async {
       await t.pumpWidget(app(PropertyRow(property: prop<int>('id', 1))));
       expect(find.byIcon(Icons.edit_off), findsOneWidget);

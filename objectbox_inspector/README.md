@@ -69,13 +69,6 @@ dart run build_runner build --delete-conflicting-outputs
 
 This will generate a `objectbox.inspector.g.dart` file in your project. That contains the necessary code to run the inspector.
 
-Sometimes the newly added fields are not detected by build runner. In that case you can clean the build and build again.
-
-```zsh
-dart run build_runner clean
-dart run build_runner build --delete-conflicting-outputs
-```
-
 ## Example
 
 ```dart

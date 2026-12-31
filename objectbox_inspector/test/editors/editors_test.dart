@@ -82,10 +82,10 @@ void main() {
         expect(changes, [null]);
       });
 
-      testWidgets('KNOWN BUG: emptying the field reports no change', (t) async {
+      testWidgets('emptying a nullable field sets it to null', (t) async {
         final changes = await pumpEditor(t, '$type?', initial);
         await t.enterText(field, '');
-        expect(changes, isEmpty);
+        expect(changes, [null]);
       });
     });
   }
@@ -216,15 +216,17 @@ void main() {
     });
   }
 
-  testWidgets('KNOWN BUG: deleting a duplicate removes the first one', (
-    t,
-  ) async {
-    final changes = await pumpEditor(t, 'List<int>', <int>[7, 8, 7]);
-    await t.tap(find.byIcon(Icons.delete).last);
-    expect(changes, [
-      [8, 7],
-    ]);
-  });
+  for (final (type, initial, left) in <(String, List<Object>, List<Object>)>[
+    ('List<String>', <String>['a', 'b', 'a'], ['a', 'b']),
+    ('List<int>', <int>[7, 8, 7], [7, 8]),
+    ('List<double>', <double>[7, 8, 7], [7.0, 8.0]),
+  ]) {
+    testWidgets('$type deletes the tapped one of two duplicates', (t) async {
+      final changes = await pumpEditor(t, type, initial);
+      await t.tap(find.byIcon(Icons.delete).last);
+      expect(changes, [left]);
+    });
+  }
 
   group('no editor yet (see README limitations)', () {
     final lists = <String, List<num>>{

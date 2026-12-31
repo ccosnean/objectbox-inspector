@@ -10,23 +10,21 @@ class BoxPageNavigator {
   static Map<String, InspectableBox> _boxes = {};
 
   static void setup(List<InspectableBox> boxes) {
-    _boxes = {
-      for (var box in boxes) box.boxName: box,
-    };
+    _boxes = {for (var box in boxes) box.boxName: box};
   }
 
-  static void push(
+  /// Opens the page of a box. Completes when the user leaves it.
+  static Future<void> push(
     BuildContext context,
     String boxName, [
     List<int> selectedIds = const [],
   ]) {
-    Navigator.push(
+    return Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => BoxPage(
-          box: _boxes[boxName]!,
-          selectedIds: selectedIds,
-        ),
+        builder:
+            (context) =>
+                BoxPage(box: _boxes[boxName]!, selectedIds: selectedIds),
       ),
     );
   }

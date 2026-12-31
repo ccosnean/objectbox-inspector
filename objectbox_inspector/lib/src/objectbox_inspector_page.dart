@@ -27,10 +27,7 @@ import 'models/inspectable_box.dart';
 class ObjectboxInspectorPage extends StatefulWidget {
   final List<InspectableBox> boxes;
 
-  const ObjectboxInspectorPage({
-    super.key,
-    required this.boxes,
-  });
+  const ObjectboxInspectorPage({super.key, required this.boxes});
 
   @override
   State<ObjectboxInspectorPage> createState() => _ObjectboxInspectorPageState();
@@ -50,11 +47,12 @@ class _ObjectboxInspectorPageState extends State<ObjectboxInspectorPage> {
       setState(() {
         searchQuery = searchController.text.toLowerCase();
         if (searchQuery != null && searchQuery!.isNotEmpty) {
-          boxes = widget.boxes
-              .where(
-                (box) => box.boxName.toLowerCase().contains(searchQuery!),
-              )
-              .toList();
+          boxes =
+              widget.boxes
+                  .where(
+                    (box) => box.boxName.toLowerCase().contains(searchQuery!),
+                  )
+                  .toList();
         } else {
           boxes = widget.boxes;
         }
@@ -78,21 +76,21 @@ class _ObjectboxInspectorPageState extends State<ObjectboxInspectorPage> {
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
           SliverAppBar(
-            title: isSearching
-                ? TextFormField(
-                    controller: searchController,
-                    decoration: InputDecoration(
+            title:
+                isSearching
+                    ? TextFormField(
+                      controller: searchController,
+                      decoration: InputDecoration(
                         hintText: 'Name contains...',
                         border: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: cs.outline,
-                          ),
+                          borderSide: BorderSide(color: cs.outline),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         contentPadding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-                        isDense: true),
-                  )
-                : const Text('ObjectBox Inspector'),
+                        isDense: true,
+                      ),
+                    )
+                    : const Text('ObjectBox Inspector'),
             titleSpacing: 0,
             centerTitle: true,
             backgroundColor: cs.surface,
@@ -107,9 +105,7 @@ class _ObjectboxInspectorPageState extends State<ObjectboxInspectorPage> {
                     }
                   });
                 },
-                icon: Icon(
-                  isSearching ? Icons.close : Icons.search,
-                ),
+                icon: Icon(isSearching ? Icons.close : Icons.search),
               ),
             ],
           ),
@@ -121,20 +117,17 @@ class _ObjectboxInspectorPageState extends State<ObjectboxInspectorPage> {
               return BoxListTile(
                 box: box,
                 highlight: searchQuery,
-                onTap: () {
-                  BoxPageNavigator.push(
-                    context,
-                    box.boxName,
-                  );
+                onTap: () async {
+                  await BoxPageNavigator.push(context, box.boxName);
+                  // The number of entities may have changed.
+                  if (mounted) setState(() {});
                 },
               );
             },
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: EdgeInsets.only(
-                bottom: mq.viewPadding.bottom + 20,
-              ),
+              padding: EdgeInsets.only(bottom: mq.viewPadding.bottom + 20),
             ),
           ),
         ],

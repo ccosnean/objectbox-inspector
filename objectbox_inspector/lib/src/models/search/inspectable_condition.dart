@@ -6,16 +6,14 @@ enum SupportedPropertyTypes {
   string(type: 'String'),
   int(type: 'int'),
   double(type: 'double'),
-  boolean(type: 'bool'),
-  ;
+  boolean(type: 'bool');
 
   final String type;
 
   const SupportedPropertyTypes({required this.type});
 
   bool matches(InspectableProperty property) {
-    // to support optional types
-    return property.type.startsWith(type);
+    return property.type == type || property.type == '$type?';
   }
 }
 
@@ -31,61 +29,31 @@ class InspectableCondition {
   });
 
   bool matches(InspectableEntity entity) {
-    final entityProperty =
-        entity.properties.firstWhere((p) => p.name == property.name);
+    final entityProperty = entity.properties.firstWhere(
+      (p) => p.name == property.name,
+    );
 
-    switch (operation) {
-      case InspectableOperation.equal:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
+    final stored = entityProperty.value;
 
-        return entityProperty.value == value;
-      case InspectableOperation.notEqual:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
-        return entityProperty.value != value;
-      case InspectableOperation.contains:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
-        return entityProperty.value.toString().contains(value.toString());
-      case InspectableOperation.startsWith:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
-        return entityProperty.value.toString().startsWith(value.toString());
-      case InspectableOperation.endsWith:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
-        return entityProperty.value.toString().endsWith(value.toString());
-      case InspectableOperation.greaterThan:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
-        return entityProperty.value > value;
-      case InspectableOperation.lessThan:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
-        return entityProperty.value < value;
-      case InspectableOperation.greaterThanOrEqual:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
-        return entityProperty.value >= value;
-      case InspectableOperation.lessThanOrEqual:
-        if (entityProperty.value == null || value == null) {
-          return true;
-        }
-        return entityProperty.value <= value;
-      case InspectableOperation.isNull:
-        return entityProperty.value == null;
-      case InspectableOperation.isNotNull:
-        return entityProperty.value != null;
-    }
+    if (operation == InspectableOperation.isNull) return stored == null;
+    if (operation == InspectableOperation.isNotNull) return stored != null;
+
+    // No value was entered yet.
+    if (value == null) return true;
+    if (stored == null) return operation == InspectableOperation.notEqual;
+
+    return switch (operation) {
+      InspectableOperation.equal => stored == value,
+      InspectableOperation.notEqual => stored != value,
+      InspectableOperation.contains => '$stored'.contains('$value'),
+      InspectableOperation.startsWith => '$stored'.startsWith('$value'),
+      InspectableOperation.endsWith => '$stored'.endsWith('$value'),
+      InspectableOperation.greaterThan => stored > value,
+      InspectableOperation.lessThan => stored < value,
+      InspectableOperation.greaterThanOrEqual => stored >= value,
+      InspectableOperation.lessThanOrEqual => stored <= value,
+      InspectableOperation.isNull || InspectableOperation.isNotNull => true,
+    };
   }
 
   @override

@@ -4,8 +4,6 @@ import 'package:objectbox_inspector/objectbox_inspector.dart';
 import 'package:objectbox_inspector/src/box/box_page.dart';
 import 'package:objectbox_inspector/src/box/search/condition_row.dart';
 import 'package:objectbox_inspector/src/box/tiles/entity_list_tile.dart';
-import 'package:objectbox_inspector/src/models/search/inspectable_condition.dart';
-import 'package:objectbox_inspector/src/models/search/inspectable_operation.dart';
 
 import '../helpers.dart';
 
@@ -146,23 +144,61 @@ void main() {
     expect(find.text('contains'), findsNothing);
   });
 
-  testWidgets('KNOWN BUG: nullable properties cannot be picked', (t) async {
-    final id = prop<int>('id', 1);
-    await t.pumpWidget(
-      app(
-        ConditionRow(
-          condition: InspectableCondition(
-            property: id,
-            operation: InspectableOperation.equal,
-            value: null,
-          ),
-          properties: [id, prop<String?>('nick', 'a')],
-          onChanged: (_) {},
-        ),
-      ),
-    );
-    await t.tap(find.text('id'));
+  testWidgets('filters by a nullable property', (t) async {
+    await openDrawer(t, [
+      entity(1, [prop<String?>('nick', null)]),
+      entity(2, [prop<String?>('nick', 'Bo')]),
+    ]);
+    await t.tap(find.text('Add condition'));
     await t.pumpAndSettle();
-    expect(find.text('nick'), findsNothing);
+    await choose(t, 'id', 'nick');
+    await t.enterText(find.byType(TextFormField), 'Bo');
+    await t.pumpAndSettle();
+    expect(visibleIds(t), [2]);
+    await choose(t, 'equal', 'isNull');
+    expect(visibleIds(t), [1]);
+  });
+
+  testWidgets('a bool condition selects nothing at first', (t) async {
+    await openDrawer(t, [
+      entity(1, [prop<bool?>('on', true)]),
+      entity(2, [prop<bool?>('on', false)]),
+    ]);
+    await t.tap(find.text('Add condition'));
+    await t.pumpAndSettle();
+    await choose(t, 'id', 'on');
+    final buttons = find.byType(SegmentedButton<bool>);
+    expect(t.widget<SegmentedButton<bool>>(buttons).selected, isEmpty);
+    expect(visibleIds(t), [1, 2]);
+    await t.tap(find.text('False'));
+    await t.pumpAndSettle();
+    expect(visibleIds(t), [2]);
+  });
+
+  testWidgets('picking another property empties the value field', (t) async {
+    await openDrawer(t, [
+      entity(1, [prop<int>('age', 5)]),
+      entity(2, [prop<int>('age', 6)]),
+    ]);
+    await t.tap(find.text('Add condition'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextFormField), '2');
+    await t.pumpAndSettle();
+    await choose(t, 'id', 'age');
+    expect(find.widgetWithText(TextFormField, '2'), findsNothing);
+    expect(visibleIds(t), [1, 2]);
+  });
+
+  testWidgets('shows the active conditions when opened again', (t) async {
+    await openDrawer(t, people());
+    await t.tap(find.text('Add condition'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextFormField), '2');
+    t.state<ScaffoldState>(find.byType(Scaffold).first).closeEndDrawer();
+    await t.pumpAndSettle();
+    expect(visibleIds(t), [2]);
+    t.state<ScaffoldState>(find.byType(Scaffold).first).openEndDrawer();
+    await t.pumpAndSettle();
+    expect(find.widgetWithText(TextFormField, '2'), findsOneWidget);
   });
 }

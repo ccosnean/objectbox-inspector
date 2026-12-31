@@ -26,9 +26,7 @@ class _StringlistPropertyEditorState extends State<StringlistPropertyEditor> {
   void initState() {
     super.initState();
 
-    values = [
-      ...widget.initialValue ?? [],
-    ];
+    values = [...widget.initialValue ?? []];
 
     isNull = widget.initialValue == null;
   }
@@ -92,28 +90,21 @@ class _StringlistPropertyEditorState extends State<StringlistPropertyEditor> {
         Wrap(
           spacing: 8,
           runSpacing: 0,
-          children: values
-              .map(
-                (item) => Chip(
-                  label: Text(
-                    item,
-                    style: tt.bodyMedium,
-                  ),
-                  deleteIcon: Icon(
-                    Icons.delete,
-                    color: cs.error,
-                  ),
-                  onDeleted: () {
-                    setState(() {
-                      values.remove(item);
-                      isNull = false;
-                    });
+          children: [
+            for (final (index, item) in values.indexed)
+              Chip(
+                label: Text(item, style: tt.bodyMedium),
+                deleteIcon: Icon(Icons.delete, color: cs.error),
+                onDeleted: () {
+                  setState(() {
+                    values.removeAt(index);
+                    isNull = false;
+                  });
 
-                    widget.onChanged(values);
-                  },
-                ),
-              )
-              .toList(),
+                  widget.onChanged(values);
+                },
+              ),
+          ],
         ),
       ],
     );

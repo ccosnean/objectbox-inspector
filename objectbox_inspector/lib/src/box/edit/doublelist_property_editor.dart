@@ -27,9 +27,7 @@ class _DoublelistPropertyEditorState extends State<DoublelistPropertyEditor> {
   void initState() {
     super.initState();
 
-    values = [
-      ...widget.initialValue ?? [],
-    ];
+    values = [...widget.initialValue ?? []];
 
     isNull = widget.initialValue == null;
   }
@@ -61,27 +59,20 @@ class _DoublelistPropertyEditorState extends State<DoublelistPropertyEditor> {
         Wrap(
           spacing: 8,
           runSpacing: 0,
-          children: values
-              .map(
-                (item) => Chip(
-                  label: Text(
-                    item.toString(),
-                    style: tt.bodyMedium,
-                  ),
-                  deleteIcon: Icon(
-                    Icons.delete,
-                    color: cs.error,
-                  ),
-                  onDeleted: () {
-                    setState(() {
-                      values.remove(item);
-                    });
+          children: [
+            for (final (index, item) in values.indexed)
+              Chip(
+                label: Text(item.toString(), style: tt.bodyMedium),
+                deleteIcon: Icon(Icons.delete, color: cs.error),
+                onDeleted: () {
+                  setState(() {
+                    values.removeAt(index);
+                  });
 
-                    widget.onChanged(values);
-                  },
-                ),
-              )
-              .toList(),
+                  widget.onChanged(values);
+                },
+              ),
+          ],
         ),
         if (widget.isNullable)
           Padding(

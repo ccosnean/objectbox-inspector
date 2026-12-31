@@ -16,9 +16,7 @@ Future<EditResult> editProperty<T>(
 ) async {
   final result = await showDialog<EditResult>(
     context: context,
-    builder: (context) => EditPropertyAlert<T>(
-      property: property,
-    ),
+    builder: (context) => EditPropertyAlert<T>(property: property),
   );
 
   return result ?? EditResult(value: null, wasChanged: false);
@@ -27,16 +25,14 @@ Future<EditResult> editProperty<T>(
 class EditPropertyAlert<T> extends StatefulWidget {
   final InspectableProperty<T> property;
 
-  const EditPropertyAlert({
-    super.key,
-    required this.property,
-  });
+  const EditPropertyAlert({super.key, required this.property});
 
   @override
   State<EditPropertyAlert> createState() => _EditPropertyAlertState();
 }
 
 class _EditPropertyAlertState extends State<EditPropertyAlert> {
+  final formKey = GlobalKey<FormState>();
   dynamic value;
 
   @override
@@ -53,44 +49,32 @@ class _EditPropertyAlertState extends State<EditPropertyAlert> {
 
     return AlertDialog(
       title: Text(widget.property.name),
-      content: EditPropertyValue(
-        initialValue: value,
-        type: widget.property.type,
-        onChanged: (newValue) {
-          value = newValue;
-        },
+      content: Form(
+        key: formKey,
+        child: EditPropertyValue(
+          initialValue: value,
+          type: widget.property.type,
+          onChanged: (newValue) {
+            value = newValue;
+          },
+        ),
       ),
       actions: [
         TextButton(
           onPressed: () {
-            Navigator.pop(
-              context,
-              EditResult(
-                value: value,
-                wasChanged: false,
-              ),
-            );
+            Navigator.pop(context, EditResult(value: value, wasChanged: false));
           },
-          style: TextButton.styleFrom(
-            foregroundColor: cs.secondary,
-          ),
+          style: TextButton.styleFrom(foregroundColor: cs.secondary),
           child: const Text("Cancel"),
         ),
         TextButton(
           onPressed: () {
-            Navigator.pop(
-              context,
-              EditResult(
-                value: value,
-                wasChanged: true,
-              ),
-            );
+            if (!formKey.currentState!.validate()) return;
+            Navigator.pop(context, EditResult(value: value, wasChanged: true));
           },
           child: Text(
             "Save",
-            style: tt.bodyLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
           ),
         ),
       ],

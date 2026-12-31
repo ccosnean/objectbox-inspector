@@ -1,3 +1,19 @@
+## 2.2.0
+
+Update both packages together, then run `dart run build_runner build` again.
+
+* Supports ObjectBox 6 (tested with 6.0.0-rc.2), in addition to 5.3.1 and newer.
+* Adds a refresh button to boxes. Boxes also show current data and counts whenever they are opened, and are no longer all loaded when the inspector opens.
+* Search:
+  * Nullable properties can be searched.
+  * A `null` value no longer matches every condition.
+  * Values are shown again when the search is reopened, and emptied when another property is picked.
+  * A `bool` condition no longer looks like `false` is selected before a value is picked.
+* Editing:
+  * Emptying a nullable number sets it to `null`. Other invalid numbers are reported instead of silently saving the old value.
+  * Deleting one of several equal list items deletes the tapped one.
+* Adds `InspectableProperty.objectBoxType` and `isUnsigned`.
+
 ## 2.1.2
 
 * Bumps ObjectBox dependencies to 5.3.1.

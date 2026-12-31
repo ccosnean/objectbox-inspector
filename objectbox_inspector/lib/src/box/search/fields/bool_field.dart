@@ -4,11 +4,7 @@ class BoolField extends StatefulWidget {
   final bool? initialValue;
   final void Function(bool?) onChanged;
 
-  const BoolField({
-    super.key,
-    this.initialValue,
-    required this.onChanged,
-  });
+  const BoolField({super.key, this.initialValue, required this.onChanged});
 
   @override
   State<BoolField> createState() => _BoolFieldState();
@@ -30,9 +26,7 @@ class _BoolFieldState extends State<BoolField> {
       expandedInsets: EdgeInsets.zero,
       style: ButtonStyle(
         shape: WidgetStateProperty.all(
-          RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(0),
-          ),
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
         ),
         side: WidgetStateProperty.all(BorderSide.none),
         padding: WidgetStateProperty.all(EdgeInsets.zero),
@@ -42,10 +36,12 @@ class _BoolFieldState extends State<BoolField> {
         ButtonSegment(value: true, label: Text("True")),
         ButtonSegment(value: false, label: Text("False")),
       ],
-      selected: {value ?? false},
+      // Nothing is selected until the user picks a value to search for.
+      emptySelectionAllowed: true,
+      selected: {if (value != null) value!},
       onSelectionChanged: (value) {
         setState(() {
-          this.value = value.first;
+          this.value = value.firstOrNull;
         });
 
         widget.onChanged(this.value);

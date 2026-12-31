@@ -42,27 +42,30 @@ class _ConditionRowState extends State<ConditionRow> {
   }
 
   void _updateSupportedPropertiesAndOperations() {
-    var supportedTypes = [];
+    List<SupportedPropertyTypes> supportedTypes;
     if (selectedOperation != null) {
       supportedTypes = selectedOperation!.supportedTypes;
     } else {
       supportedTypes = widget.condition.operation.supportedTypes;
     }
 
-    supportedProperties = widget.properties
-        .where((prop) =>
-            supportedTypes.where((type) => type.type == prop.type).isNotEmpty)
-        .toList();
+    supportedProperties =
+        widget.properties
+            .where((prop) => supportedTypes.any((type) => type.matches(prop)))
+            .toList();
 
     if (!supportedProperties.contains(selectedProperty)) {
       selectedProperty = supportedProperties.first;
     }
 
-    supportedOperations = InspectableOperation.values
-        .where((operation) => operation.supportedTypes
-            .where((s) => selectedProperty?.type == s.type)
-            .isNotEmpty)
-        .toList();
+    supportedOperations =
+        InspectableOperation.values
+            .where(
+              (operation) => operation.supportedTypes.any(
+                (type) => type.matches(selectedProperty!),
+              ),
+            )
+            .toList();
   }
 
   void _updateCondition() {
@@ -100,17 +103,18 @@ class _ConditionRowState extends State<ConditionRow> {
 
               _updateCondition();
             },
-            items: supportedProperties
-                .map(
-                  (prop) => DropdownMenuItem(
-                    value: prop,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: Text(prop.name),
-                    ),
-                  ),
-                )
-                .toList(),
+            items:
+                supportedProperties
+                    .map(
+                      (prop) => DropdownMenuItem(
+                        value: prop,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Text(prop.name),
+                        ),
+                      ),
+                    )
+                    .toList(),
           ),
           DropdownButton<String>(
             key: ValueKey(supportedOperations),
@@ -128,19 +132,24 @@ class _ConditionRowState extends State<ConditionRow> {
 
               _updateCondition();
             },
-            items: supportedOperations
-                .map(
-                  (operation) => DropdownMenuItem(
-                    value: operation.name,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: Text(operation.name),
-                    ),
-                  ),
-                )
-                .toList(),
+            items:
+                supportedOperations
+                    .map(
+                      (operation) => DropdownMenuItem(
+                        value: operation.name,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Text(operation.name),
+                        ),
+                      ),
+                    )
+                    .toList(),
           ),
-          _buildTextFieldForType(),
+          KeyedSubtree(
+            // Start with an empty field when another property is picked.
+            key: ValueKey(selectedProperty?.name),
+            child: _buildTextFieldForType(),
+          ),
         ],
       ),
     );
@@ -151,8 +160,10 @@ class _ConditionRowState extends State<ConditionRow> {
       return const SizedBox();
     }
 
-    switch (selectedProperty?.type) {
-      case 'String':
+    switch (SupportedPropertyTypes.values
+        .where((type) => type.matches(selectedProperty!))
+        .firstOrNull) {
+      case SupportedPropertyTypes.string:
         return StringTextField(
           initialValue: value,
           onChanged: (value) {
@@ -163,8 +174,9 @@ class _ConditionRowState extends State<ConditionRow> {
             _updateCondition();
           },
         );
-      case 'int':
+      case SupportedPropertyTypes.int:
         return IntTextField(
+          initialValue: value,
           onChanged: (value) {
             setState(() {
               this.value = value;
@@ -173,7 +185,7 @@ class _ConditionRowState extends State<ConditionRow> {
             _updateCondition();
           },
         );
-      case 'double':
+      case SupportedPropertyTypes.double:
         return DoubleTextField(
           initialValue: value,
           onChanged: (value) {
@@ -185,7 +197,7 @@ class _ConditionRowState extends State<ConditionRow> {
           },
         );
 
-      case 'bool':
+      case SupportedPropertyTypes.boolean:
         return BoolField(
           initialValue: value,
           onChanged: (value) {
@@ -196,7 +208,7 @@ class _ConditionRowState extends State<ConditionRow> {
             _updateCondition();
           },
         );
-      default:
+      case null:
         return const SizedBox();
     }
   }

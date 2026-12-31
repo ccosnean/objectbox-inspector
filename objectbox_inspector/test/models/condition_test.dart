@@ -61,9 +61,9 @@ void main() {
       }
     });
 
-    test('KNOWN BUG: a stored null matches any value', () {
+    test('a stored null differs from every value', () {
       for (final op in Op.values.where((o) => o.requiresValue)) {
-        expect(match<int?>(null, op, 5), isTrue, reason: op.name);
+        expect(match<int?>(null, op, 5), op == Op.notEqual, reason: op.name);
       }
     });
 

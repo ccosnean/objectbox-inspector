@@ -175,12 +175,12 @@ void main() {
     );
   });
 
-  test('KNOWN BUG: an open box does not show rows added later', () {
+  test('a box reads its rows and count again', () {
     final box = store.box<Shape>()..put(Shape(name: 'a'));
     final inspected = boxNamed('Shape');
     box.put(Shape(name: 'b'));
-    expect(box.count(), 2);
-    expect(inspected.entityGetter(), hasLength(1));
+    expect(inspected.entityGetter(), hasLength(2));
+    expect(inspected.maxEntities, 2);
   });
 
   group('in the UI', () {

@@ -1,3 +1,16 @@
+## 2.2.0
+
+Update both packages together, then run `dart run build_runner build` again.
+
+* Supports ObjectBox 6 (tested with 6.0.0-rc.2), in addition to 5.3.1 and newer.
+* Picks up added, changed and removed entities without `build_runner clean`.
+* Fixes generated code that did not compile, for entities with:
+  * getters without a setter,
+  * a `ToMany` to an entity with a different ID field name,
+  * a real class set by `@Entity(realClass: ...)`, such as with freezed.
+* Leaves out fields that ObjectBox does not store.
+* Requires `analyzer` 8.1.1, `build` 4.0.0 and `source_gen` 4.0.1 or newer, like the ObjectBox generator.
+
 ## 2.1.2
 
 * Bumps ObjectBox dependencies to 5.3.1.

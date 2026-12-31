@@ -78,6 +78,81 @@ void main() {
     });
   });
 
+  group('refreshing', () {
+    late List<InspectableEntity> stored;
+    InspectableBox liveBox() => InspectableBox(
+      boxName: 'Live',
+      entityCounter: () => stored.length,
+      entityGetter: () => List.of(stored),
+    );
+    setUp(
+      () =>
+          stored = [
+            entity(1, [prop<String>('a', 'A')]),
+          ],
+    );
+
+    testWidgets('shows rows added meanwhile, keeping tiles open', (t) async {
+      stored = [
+        entity(5, [prop<String>('a', 'A'), prop<String>('b', 'B')]),
+      ];
+      await openInspector(t, [liveBox()]);
+      await t.tap(find.text('Live'));
+      await t.pumpAndSettle();
+      await t.tap(find.byIcon(Icons.expand_more));
+      await t.pumpAndSettle();
+      stored.insert(0, entity(2, [prop<String>('a', 'new')]));
+      expect(find.text('"new"'), findsNothing);
+      await t.tap(find.byIcon(Icons.refresh));
+      await t.pumpAndSettle();
+      expect(find.text('"new"'), findsOneWidget);
+      expect(find.text('"B"'), findsOneWidget);
+    });
+
+    testWidgets('keeps the active conditions', (t) async {
+      await openInspector(t, [liveBox()]);
+      await t.tap(find.text('Live'));
+      await t.pumpAndSettle();
+      await t.tap(find.byIcon(Icons.search));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Add condition'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextFormField), '2');
+      t.state<ScaffoldState>(find.byType(Scaffold).first).closeEndDrawer();
+      await t.pumpAndSettle();
+      expect(find.text('No entities found'), findsOneWidget);
+      stored = [entity(1), entity(2), entity(3)];
+      await t.tap(find.byIcon(Icons.refresh));
+      await t.pumpAndSettle();
+      expect(find.byType(EntityListTile), findsOneWidget);
+      t.state<ScaffoldState>(find.byType(Scaffold).first).openEndDrawer();
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('an empty box can be refreshed', (t) async {
+      stored = [];
+      await openInspector(t, [liveBox()]);
+      await t.tap(find.text('Live'));
+      await t.pumpAndSettle();
+      stored.add(entity(1));
+      await t.tap(find.byIcon(Icons.refresh));
+      await t.pumpAndSettle();
+      expect(find.byType(EntityListTile), findsOneWidget);
+    });
+
+    testWidgets('going back updates the counts', (t) async {
+      await openInspector(t, [liveBox()]);
+      expect(find.text('1 items'), findsOneWidget);
+      await t.tap(find.text('Live'));
+      await t.pumpAndSettle();
+      stored.add(entity(2));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(find.text('2 items'), findsOneWidget);
+    });
+  });
+
   group('entity tile', () {
     testWidgets('collapsed shows the first property, expanded all', (t) async {
       final e = entity(1, [prop<String>('a', 'A'), prop<String>('b', 'B')]);
