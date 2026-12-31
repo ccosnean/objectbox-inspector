@@ -8,7 +8,6 @@
 
 import 'dart:typed_data';
 
-import 'package:flat_buffers/flat_buffers.dart' as fb;
 import 'package:objectbox/internal.dart'
     as obx_int; // generated code can access "internal" functionality
 import 'package:objectbox/objectbox.dart' as obx;
@@ -588,11 +587,8 @@ final _entities = <obx_int.ModelEntity>[
 ///
 /// Note: for desktop apps it is recommended to specify a unique [directory].
 ///
-/// See [obx.Store.new] for an explanation of all parameters.
-///
-/// For Flutter apps, also calls `loadObjectBoxLibraryAndroidCompat()` from
-/// the ObjectBox Flutter library to fix loading the native ObjectBox library
-/// on Android 6 and older.
+/// Use [obx.Store.new] directly to use all its options. See its
+/// documentation for an explanation of all parameters.
 Future<obx.Store> openStore({
   String? directory,
   int? maxDBSizeInKB,
@@ -602,7 +598,6 @@ Future<obx.Store> openStore({
   bool queriesCaseSensitiveDefault = true,
   String? macosApplicationGroup,
 }) async {
-  await loadObjectBoxLibraryAndroidCompat();
   return obx.Store(
     getObjectBoxModel(),
     directory: directory ?? (await defaultStoreDirectory()).path,
@@ -652,7 +647,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (Category object, int id) {
         object.dbId = id;
       },
-      objectToFB: (Category object, fb.Builder fbb) {
+      objectToFB: (Category object, obx_int.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         final descriptionOffset = object.description == null
             ? null
@@ -737,68 +732,69 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.dbId;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final nameParam = const fb.StringReader(
+        final nameParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
-        final descriptionParam = const fb.StringReader(
+        final descriptionParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGetNullable(buffer, rootOffset, 8);
-        final iconNameParam = const fb.StringReader(
+        final iconNameParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGetNullable(buffer, rootOffset, 10);
-        final nonEditablePropertyParam = const fb.Int64Reader().vTableGet(
+        final nonEditablePropertyParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           22,
           0,
         );
-        final amountOfItemsParam = const fb.Int64Reader().vTableGet(
+        final amountOfItemsParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           20,
           0,
         );
-        final doublePropertyParam = const fb.Float64Reader().vTableGet(
+        final doublePropertyParam = const obx_int.Float64Reader().vTableGet(
           buffer,
           rootOffset,
           24,
           0,
         );
-        final stringListPropertyParam = const fb.ListReader<String>(
-          fb.StringReader(asciiOptimization: true),
+        final stringListPropertyParam = const obx_int.ListReader<String>(
+          obx_int.StringReader(asciiOptimization: true),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 26, []);
-        final intListPropertyParam = const fb.ListReader<int>(
-          fb.Int64Reader(),
+        final intListPropertyParam = const obx_int.ListReader<int>(
+          obx_int.Int64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 28, []);
-        final doubleListPropertyParam = const fb.ListReader<double>(
-          fb.Float64Reader(),
+        final doubleListPropertyParam = const obx_int.ListReader<double>(
+          obx_int.Float64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 30, []);
-        final boolPropertyParam = const fb.BoolReader().vTableGet(
+        final boolPropertyParam = const obx_int.BoolReader().vTableGet(
           buffer,
           rootOffset,
           56,
           false,
         );
-        final nullableBoolPropertyParam = const fb.BoolReader()
+        final nullableBoolPropertyParam = const obx_int.BoolReader()
             .vTableGetNullable(buffer, rootOffset, 58);
-        final optionalDoubleListPropertyParam = const fb.ListReader<double>(
-          fb.Float64Reader(),
-          lazy: false,
-        ).vTableGetNullable(buffer, rootOffset, 32);
-        final nullableAmountOfItemsParam = const fb.Int64Reader()
+        final optionalDoubleListPropertyParam =
+            const obx_int.ListReader<double>(
+              obx_int.Float64Reader(),
+              lazy: false,
+            ).vTableGetNullable(buffer, rootOffset, 32);
+        final nullableAmountOfItemsParam = const obx_int.Int64Reader()
             .vTableGetNullable(buffer, rootOffset, 34);
         final int8ListPropertyParam =
-            const fb.Int8ListReader(
+            const obx_int.Int8ListReader(
                   lazy: false,
                 ).vTableGetNullable(buffer, rootOffset, 42)
                 as Int8List?;
         final uint8ListPropertyParam =
-            const fb.Uint8ListReader(
+            const obx_int.Uint8ListReader(
                   lazy: false,
                 ).vTableGetNullable(buffer, rootOffset, 44)
                 as Uint8List?;
@@ -835,20 +831,20 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 uint32ListProperty: uint32ListPropertyParam,
                 int64ListProperty: int64ListPropertyParam,
               )
-              ..dbId = const fb.Int64Reader().vTableGet(
+              ..dbId = const obx_int.Int64Reader().vTableGet(
                 buffer,
                 rootOffset,
                 16,
                 0,
               )
-              ..nullableDoubleProperty = const fb.Float64Reader()
+              ..nullableDoubleProperty = const obx_int.Float64Reader()
                   .vTableGetNullable(buffer, rootOffset, 36)
-              ..nullableStringListProperty = const fb.ListReader<String>(
-                fb.StringReader(asciiOptimization: true),
+              ..nullableStringListProperty = const obx_int.ListReader<String>(
+                obx_int.StringReader(asciiOptimization: true),
                 lazy: false,
               ).vTableGetNullable(buffer, rootOffset, 38)
-              ..nullableIntListProperty = const fb.ListReader<int>(
-                fb.Int64Reader(),
+              ..nullableIntListProperty = const obx_int.ListReader<int>(
+                obx_int.Int64Reader(),
                 lazy: false,
               ).vTableGetNullable(buffer, rootOffset, 40);
 
@@ -863,7 +859,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (Comment object, int id) {
         object.id = id;
       },
-      objectToFB: (Comment object, fb.Builder fbb) {
+      objectToFB: (Comment object, obx_int.Builder fbb) {
         final contentOffset = fbb.writeString(object.content);
         fbb.startTable(6);
         fbb.addInt64(0, object.id);
@@ -875,24 +871,24 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final contentParam = const fb.StringReader(
+        final contentParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
         final object = Comment(content: contentParam)
-          ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
+          ..id = const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
           ..createdAt = DateTime.fromMillisecondsSinceEpoch(
-            const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0),
+            const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 8, 0),
           );
-        object.author.targetId = const fb.Int64Reader().vTableGet(
+        object.author.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           10,
           0,
         );
         object.author.attach(store);
-        object.post.targetId = const fb.Int64Reader().vTableGet(
+        object.post.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           12,
@@ -916,7 +912,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (Post object, int id) {
         object.id = id;
       },
-      objectToFB: (Post object, fb.Builder fbb) {
+      objectToFB: (Post object, obx_int.Builder fbb) {
         final titleOffset = fbb.writeString(object.title);
         final contentOffset = fbb.writeString(object.content);
         fbb.startTable(7);
@@ -930,28 +926,28 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final updatedAtValue = const fb.Int64Reader().vTableGetNullable(
+        final updatedAtValue = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           12,
         );
-        final titleParam = const fb.StringReader(
+        final titleParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
-        final contentParam = const fb.StringReader(
+        final contentParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 8, '');
         final object = Post(title: titleParam, content: contentParam)
-          ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
+          ..id = const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
           ..createdAt = DateTime.fromMillisecondsSinceEpoch(
-            const fb.Int64Reader().vTableGet(buffer, rootOffset, 10, 0),
+            const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 10, 0),
           )
           ..updatedAt = updatedAtValue == null
               ? null
               : DateTime.fromMillisecondsSinceEpoch(updatedAtValue);
-        object.author.targetId = const fb.Int64Reader().vTableGet(
+        object.author.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           14,
@@ -978,7 +974,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (User object, int id) {
         object.id = id;
       },
-      objectToFB: (User object, fb.Builder fbb) {
+      objectToFB: (User object, obx_int.Builder fbb) {
         final emailOffset = fbb.writeString(object.email);
         final nameOffset = fbb.writeString(object.name);
         fbb.startTable(4);
@@ -989,16 +985,18 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final emailParam = const fb.StringReader(
+        final emailParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
-        final nameParam = const fb.StringReader(
+        final nameParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 8, '');
-        final object = User(email: emailParam, name: nameParam)
-          ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+        final object = User(
+          email: emailParam,
+          name: nameParam,
+        )..id = const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
 
         return object;
       },
@@ -1011,7 +1009,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (Shape object, int id) {
         object.dbId = id;
       },
-      objectToFB: (Shape object, fb.Builder fbb) {
+      objectToFB: (Shape object, obx_int.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         fbb.startTable(3);
         fbb.addInt64(0, object.dbId);
@@ -1020,13 +1018,18 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.dbId;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final nameParam = const fb.StringReader(
+        final nameParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
         final object = Shape(name: nameParam)
-          ..dbId = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+          ..dbId = const obx_int.Int64Reader().vTableGet(
+            buffer,
+            rootOffset,
+            4,
+            0,
+          );
 
         return object;
       },
@@ -1039,7 +1042,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (AllTypes object, int id) {
         object.id = id;
       },
-      objectToFB: (AllTypes object, fb.Builder fbb) {
+      objectToFB: (AllTypes object, obx_int.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         final stringsOffset = object.strings == null
             ? null
@@ -1164,89 +1167,89 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final dateValue = const fb.Int64Reader().vTableGetNullable(
+        final dateValue = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           32,
         );
-        final dateNanoValue = const fb.Int64Reader().vTableGetNullable(
+        final dateNanoValue = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           34,
         );
-        final dateUtcValue = const fb.Int64Reader().vTableGetNullable(
+        final dateUtcValue = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           36,
         );
-        final dateNanoUtcValue = const fb.Int64Reader().vTableGetNullable(
+        final dateNanoUtcValue = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           38,
         );
-        final nameParam = const fb.StringReader(
+        final nameParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
         final object = AllTypes(name: nameParam)
-          ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
-          ..boolean = const fb.BoolReader().vTableGetNullable(
+          ..id = const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
+          ..boolean = const obx_int.BoolReader().vTableGetNullable(
             buffer,
             rootOffset,
             8,
           )
-          ..byte = const fb.Int8Reader().vTableGetNullable(
+          ..byte = const obx_int.Int8Reader().vTableGetNullable(
             buffer,
             rootOffset,
             10,
           )
-          ..unsignedByte = const fb.Int8Reader().vTableGetNullable(
+          ..unsignedByte = const obx_int.Int8Reader().vTableGetNullable(
             buffer,
             rootOffset,
             12,
           )
-          ..short = const fb.Int16Reader().vTableGetNullable(
+          ..short = const obx_int.Int16Reader().vTableGetNullable(
             buffer,
             rootOffset,
             14,
           )
-          ..unsignedShort = const fb.Int16Reader().vTableGetNullable(
+          ..unsignedShort = const obx_int.Int16Reader().vTableGetNullable(
             buffer,
             rootOffset,
             16,
           )
-          ..char = const fb.Uint16Reader().vTableGetNullable(
+          ..char = const obx_int.Uint16Reader().vTableGetNullable(
             buffer,
             rootOffset,
             18,
           )
-          ..integer = const fb.Int32Reader().vTableGetNullable(
+          ..integer = const obx_int.Int32Reader().vTableGetNullable(
             buffer,
             rootOffset,
             20,
           )
-          ..unsignedInteger = const fb.Int32Reader().vTableGetNullable(
+          ..unsignedInteger = const obx_int.Int32Reader().vTableGetNullable(
             buffer,
             rootOffset,
             22,
           )
-          ..long = const fb.Int64Reader().vTableGetNullable(
+          ..long = const obx_int.Int64Reader().vTableGetNullable(
             buffer,
             rootOffset,
             24,
           )
-          ..unsignedLong = const fb.Int64Reader().vTableGetNullable(
+          ..unsignedLong = const obx_int.Int64Reader().vTableGetNullable(
             buffer,
             rootOffset,
             26,
           )
-          ..float = const fb.Float32Reader().vTableGetNullable(
+          ..float = const obx_int.Float32Reader().vTableGetNullable(
             buffer,
             rootOffset,
             28,
           )
-          ..doubleValue = const fb.Float64Reader().vTableGetNullable(
+          ..doubleValue = const obx_int.Float64Reader().vTableGetNullable(
             buffer,
             rootOffset,
             30,
@@ -1268,45 +1271,45 @@ obx_int.ModelDefinition getObjectBoxModel() {
                   (dateNanoUtcValue / 1000).round(),
                   isUtc: true,
                 )
-          ..strings = const fb.ListReader<String>(
-            fb.StringReader(asciiOptimization: true),
+          ..strings = const obx_int.ListReader<String>(
+            obx_int.StringReader(asciiOptimization: true),
             lazy: false,
           ).vTableGetNullable(buffer, rootOffset, 40)
-          ..longs = const fb.ListReader<int>(
-            fb.Int64Reader(),
+          ..longs = const obx_int.ListReader<int>(
+            obx_int.Int64Reader(),
             lazy: false,
           ).vTableGetNullable(buffer, rootOffset, 42)
-          ..doubles = const fb.ListReader<double>(
-            fb.Float64Reader(),
+          ..doubles = const obx_int.ListReader<double>(
+            obx_int.Float64Reader(),
             lazy: false,
           ).vTableGetNullable(buffer, rootOffset, 44)
-          ..bytes = const fb.ListReader<int>(
-            fb.Int8Reader(),
+          ..bytes = const obx_int.ListReader<int>(
+            obx_int.Int8Reader(),
             lazy: false,
           ).vTableGetNullable(buffer, rootOffset, 46)
-          ..chars = const fb.ListReader<int>(
-            fb.Uint16Reader(),
+          ..chars = const obx_int.ListReader<int>(
+            obx_int.Uint16Reader(),
             lazy: false,
           ).vTableGetNullable(buffer, rootOffset, 48)
-          ..shorts = const fb.ListReader<int>(
-            fb.Int16Reader(),
+          ..shorts = const obx_int.ListReader<int>(
+            obx_int.Int16Reader(),
             lazy: false,
           ).vTableGetNullable(buffer, rootOffset, 50)
-          ..integers = const fb.ListReader<int>(
-            fb.Int32Reader(),
+          ..integers = const obx_int.ListReader<int>(
+            obx_int.Int32Reader(),
             lazy: false,
           ).vTableGetNullable(buffer, rootOffset, 52)
-          ..floats = const fb.ListReader<double>(
-            fb.Float32Reader(),
+          ..floats = const obx_int.ListReader<double>(
+            obx_int.Float32Reader(),
             lazy: false,
           ).vTableGetNullable(buffer, rootOffset, 54)
           ..int8List =
-              const fb.Int8ListReader(
+              const obx_int.Int8ListReader(
                     lazy: false,
                   ).vTableGetNullable(buffer, rootOffset, 56)
                   as Int8List?
           ..uint8List =
-              const fb.Uint8ListReader(
+              const obx_int.Uint8ListReader(
                     lazy: false,
                   ).vTableGetNullable(buffer, rootOffset, 58)
                   as Uint8List?
@@ -1752,5 +1755,25 @@ class AllTypes_ {
   /// See [AllTypes.float64List].
   static final float64List = obx.QueryDoubleVectorProperty<AllTypes>(
     _entities[5].properties[35],
+  );
+
+  /// See [AllTypes.flexMap].
+  static final flexMap = obx.QueryFlexMapProperty<AllTypes>(
+    _entities[5].properties[36],
+  );
+
+  /// See [AllTypes.flexList].
+  static final flexList = obx.QueryFlexVectorProperty<AllTypes>(
+    _entities[5].properties[37],
+  );
+
+  /// See [AllTypes.flexMaps].
+  static final flexMaps = obx.QueryFlexVectorProperty<AllTypes>(
+    _entities[5].properties[38],
+  );
+
+  /// See [AllTypes.flexValue].
+  static final flexValue = obx.QueryFlexValueProperty<AllTypes>(
+    _entities[5].properties[39],
   );
 }

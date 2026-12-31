@@ -34,3 +34,5 @@ The "Watch ObjectBox" workflow tests the packages against the latest stable and 
 ```bash
 tool/test_against_objectbox.sh 5.3.2
 ```
+
+The example uses the ObjectBox 6 release candidate, and therefore needs Flutter 3.44 or newer. The packages have to keep working with ObjectBox 5, which CI tests separately.

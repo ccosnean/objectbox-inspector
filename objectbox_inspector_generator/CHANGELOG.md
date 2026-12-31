@@ -1,8 +1,9 @@
-## 2.2.0
+## 3.0.0
 
-Update both packages together, then run `dart run build_runner build` again.
+Works with both ObjectBox 5 (5.3.1 or newer) and ObjectBox 6 (tested with 6.0.0-rc.2). Keep the version you have, and upgrade ObjectBox whenever you like.
 
-* Supports ObjectBox 6 (tested with 6.0.0-rc.2), in addition to 5.3.1 and newer.
+To upgrade, update both packages together, then run `dart run build_runner build` again. Your own code does not have to change.
+
 * Picks up added, changed and removed entities without `build_runner clean`.
 * Fixes generated code that did not compile, for entities with:
   * getters without a setter,

@@ -76,7 +76,7 @@ jobs:
       fail-fast: false
       matrix:
         # The version in example/.fvmrc, and the latest stable.
-        flutter: ["3.41.6", "stable"]
+        flutter: ["3.50.4", "stable"]
     defaults:
       run:
         working-directory: example
@@ -100,3 +100,45 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Test
         run: flutter test
+
+  # The example uses ObjectBox 6, but the packages support both versions.
+  objectbox_5:
+    name: All tests with ObjectBox 5
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Too old for ObjectBox 6.
+          flutter-version: "3.41.6"
+          cache: true
+      - run: tool/test_against_objectbox.sh 5.3.2
+
+  build:
+    name: Build the example (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: apk, os: ubuntu-latest }
+          - { target: ios --simulator, os: macos-latest }
+          - { target: macos, os: macos-latest }
+    defaults:
+      run:
+        working-directory: example
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        if: ${{ matrix.target == 'apk' }}
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter build ${{ matrix.target }} --debug

@@ -41,6 +41,17 @@ Relations can be viewed and followed, but not edited or searched yet.
 - Hold a property, or right-click it on a computer, to copy its value.
 - Tap the filter button to show only the entities that match. Several filters can be combined.
 
+## ObjectBox versions
+
+| `objectbox_inspector` | ObjectBox | What to do |
+| --- | --- | --- |
+| 3.0.0 and newer | 5.3.1 and newer, and 6 | Use the ObjectBox version that you like. Nothing changes in your code. |
+| 2.1.2 | 5.3.1 and newer, but not 6 | Update to 3.0.0 before you upgrade to ObjectBox 6. |
+
+ObjectBox 6 is still a release candidate. You only get it if your own `pubspec.yaml` asks for it, for example with `objectbox: ^6.0.0-rc.2`. It needs Flutter 3.44, iOS 15, macOS 12 and Android 7.0 or newer, and no longer needs CocoaPods. The inspector itself also works with older Flutter versions, from 3.29.
+
+After you update the inspector or ObjectBox, run `dart run build_runner build` again.
+
 ## Usage
 
 To use the Objectbox Inspector, you need to add the `objectbox_inspector` and [objectbox_inspector_generator](https://pub.dev/packages/objectbox_inspector_generator) dependency to your project.
@@ -49,10 +60,10 @@ To use the Objectbox Inspector, you need to add the `objectbox_inspector` and [o
 
 ```yaml
 dependencies:
-  objectbox_inspector: latest
+  objectbox_inspector: ^3.0.0
 
 dev_dependencies:
-  objectbox_inspector_generator: latest
+  objectbox_inspector_generator: ^3.0.0
 ```
 
 After running `flutter pub get`, you can run the `objectbox_inspector` command to generate the inspector.
@@ -91,7 +102,7 @@ There might be a case where instead of the preview of the relation, you want to 
 
 Now for a `ToOne` relation you would get a default preview.
 
-- `ToOne<User>(id: 1)`
+- `User 1`
 
 To override this you can override the `@Entity`'s class `toString` method.
 
@@ -103,6 +114,6 @@ class User {
 }
 ```
 
-> Note: you cannot override the `ToMany` relation preview (for now).
+> Note: you cannot override the `ToMany` relation preview (for now). It shows the name of the class and the number of objects.
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/cosneanuc2)
