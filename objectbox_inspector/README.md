@@ -6,7 +6,7 @@ This package provides a visual interface for all the classes annotated with `@En
 
 <p>
   <img src="./assets/entity.png" width="200" alt="An entity with its properties"/>
-  <img src="./assets/editor.png" width="200" alt="Editing a flex property as JSON"/>
+  <img src="./assets/editor.png" width="200" alt="Editing a text property"/>
   <img src="./assets/filter.png" width="200" alt="Filtering entities"/>
   <img src="./assets/dark.png" width="200" alt="An entity in dark mode"/>
 </p>

@@ -1,7 +1,7 @@
 // Edits every type that ObjectBox supports in the inspector, and checks what a
 // real store then contains.
 // Needs the native library: run tool/fetch_objectbox_lib.sh once.
-import 'package:example/models/all_types.dart';
+import 'package:example/models/sensor.dart';
 import 'package:example/objectbox.g.dart';
 import 'package:example/objectbox.inspector.g.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +23,7 @@ void main() {
   tearDown(() => store.close());
 
   InspectableProperty read(String name) => getInspectableBoxes(store)
-      .singleWhere((b) => b.boxName == 'AllTypes')
+      .singleWhere((b) => b.boxName == 'Sensor')
       .entityGetter()
       .single
       .properties
@@ -85,7 +85,7 @@ void main() {
   numbers.forEach((name, expected) {
     testWidgets('$name keeps its limits', (t) async {
       final (texts, values, invalid) = expected;
-      store.box<AllTypes>().put(AllTypes(name: 'a'));
+      store.box<Sensor>().put(Sensor(name: 'a'));
       for (final (i, text) in texts.indexed) {
         await openEditor(t, name);
         await t.enterText(find.byType(TextFormField), text);
@@ -138,7 +138,7 @@ void main() {
     testWidgets('$name adds, changes and deletes items', (t) async {
       final (texts, values, invalid) = expected;
       final field = find.byType(TextFormField);
-      store.box<AllTypes>().put(AllTypes(name: 'a'));
+      store.box<Sensor>().put(Sensor(name: 'a'));
 
       await openEditor(t, name);
       for (final text in texts) {
@@ -183,7 +183,7 @@ void main() {
   ]) {
     testWidgets('$name keeps its precision and time zone', (t) async {
       final field = find.byType(TextFormField);
-      store.box<AllTypes>().put(AllTypes(name: 'a'));
+      store.box<Sensor>().put(Sensor(name: 'a'));
 
       await openEditor(t, name);
       await t.enterText(field, '2024-02-29 23:59:58.123');
@@ -262,7 +262,7 @@ void main() {
   ]) {
     testWidgets('$name is edited as JSON: $json', (t) async {
       final field = find.byType(TextFormField);
-      store.box<AllTypes>().put(AllTypes(name: 'a'));
+      store.box<Sensor>().put(Sensor(name: 'a'));
 
       await openEditor(t, name);
       await t.enterText(field, json);
@@ -284,9 +284,9 @@ void main() {
   }
 
   testWidgets('no property is unsupported', (t) async {
-    store.box<AllTypes>().put(AllTypes(name: 'a'));
+    store.box<Sensor>().put(Sensor(name: 'a'));
     final names = getInspectableBoxes(store)
-        .singleWhere((b) => b.boxName == 'AllTypes')
+        .singleWhere((b) => b.boxName == 'Sensor')
         .entityGetter()
         .single
         .properties

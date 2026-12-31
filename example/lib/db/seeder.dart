@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:example/models/all_types.dart';
+import 'package:example/models/sensor.dart';
 import 'package:example/models/user.dart';
 import 'package:example/models/post.dart';
 import 'package:example/models/comment.dart';
@@ -9,7 +9,7 @@ import 'package:example/repos/repos.dart';
 
 class DatabaseSeeder {
   static Future<void> seed() async {
-    _seedAllTypes();
+    _seedSensors();
 
     // Repos.instance.users.deleteAll();
     // Repos.instance.posts.deleteAll();
@@ -27,12 +27,12 @@ class DatabaseSeeder {
     await _seedShapes();
   }
 
-  static void _seedAllTypes() {
-    final box = Repos.instance.store.box<AllTypes>();
+  static void _seedSensors() {
+    final box = Repos.instance.store.box<Sensor>();
     if (!box.isEmpty()) return;
 
     box.putMany([
-      AllTypes(name: 'Living room sensor')
+      Sensor(name: 'Living room sensor')
         ..boolean = true
         ..byte = -12
         ..unsignedByte = 200
@@ -81,13 +81,13 @@ class DatabaseSeeder {
           {'day': 'Tue', 'max': 21},
         ]
         ..flexValue = 'anything',
-      AllTypes(name: 'Garden sensor')
+      Sensor(name: 'Garden sensor')
         ..boolean = false
         ..unsignedByte = 12
         ..float = 8.5
         ..date = DateTime(2026, 3, 15, 8)
         ..strings = ['outdoor', 'solar'],
-      AllTypes(name: 'Empty'),
+      Sensor(name: 'Empty'),
     ]);
   }
 

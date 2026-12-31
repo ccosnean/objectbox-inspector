@@ -13,10 +13,10 @@ import 'package:objectbox/internal.dart'
 import 'package:objectbox/objectbox.dart' as obx;
 import 'package:objectbox_flutter_libs/objectbox_flutter_libs.dart';
 
-import 'models/all_types.dart';
 import 'models/category.dart';
 import 'models/comment.dart';
 import 'models/post.dart';
+import 'models/sensor.dart';
 import 'models/shape.dart';
 import 'models/user.dart';
 
@@ -331,7 +331,7 @@ final _entities = <obx_int.ModelEntity>[
   ),
   obx_int.ModelEntity(
     id: const obx_int.IdUid(6, 1692570435114060117),
-    name: 'AllTypes',
+    name: 'Sensor',
     lastPropertyId: const obx_int.IdUid(40, 7252852738261113456),
     flags: 0,
     properties: <obx_int.ModelProperty>[
@@ -1034,15 +1034,15 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object;
       },
     ),
-    AllTypes: obx_int.EntityDefinition<AllTypes>(
+    Sensor: obx_int.EntityDefinition<Sensor>(
       model: _entities[5],
-      toOneRelations: (AllTypes object) => [],
-      toManyRelations: (AllTypes object) => {},
-      getId: (AllTypes object) => object.id,
-      setId: (AllTypes object, int id) {
+      toOneRelations: (Sensor object) => [],
+      toManyRelations: (Sensor object) => {},
+      getId: (Sensor object) => object.id,
+      setId: (Sensor object, int id) {
         object.id = id;
       },
-      objectToFB: (AllTypes object, obx_int.Builder fbb) {
+      objectToFB: (Sensor object, obx_int.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         final stringsOffset = object.strings == null
             ? null
@@ -1192,7 +1192,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final nameParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
-        final object = AllTypes(name: nameParam)
+        final object = Sensor(name: nameParam)
           ..id = const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
           ..boolean = const obx_int.BoolReader().vTableGetNullable(
             buffer,
@@ -1575,205 +1575,205 @@ class Shape_ {
   );
 }
 
-/// [AllTypes] entity fields to define ObjectBox queries.
-class AllTypes_ {
-  /// See [AllTypes.id].
-  static final id = obx.QueryIntegerProperty<AllTypes>(
+/// [Sensor] entity fields to define ObjectBox queries.
+class Sensor_ {
+  /// See [Sensor.id].
+  static final id = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[0],
   );
 
-  /// See [AllTypes.name].
-  static final name = obx.QueryStringProperty<AllTypes>(
+  /// See [Sensor.name].
+  static final name = obx.QueryStringProperty<Sensor>(
     _entities[5].properties[1],
   );
 
-  /// See [AllTypes.boolean].
-  static final boolean = obx.QueryBooleanProperty<AllTypes>(
+  /// See [Sensor.boolean].
+  static final boolean = obx.QueryBooleanProperty<Sensor>(
     _entities[5].properties[2],
   );
 
-  /// See [AllTypes.byte].
-  static final byte = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.byte].
+  static final byte = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[3],
   );
 
-  /// See [AllTypes.unsignedByte].
-  static final unsignedByte = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.unsignedByte].
+  static final unsignedByte = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[4],
   );
 
-  /// See [AllTypes.short].
-  static final short = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.short].
+  static final short = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[5],
   );
 
-  /// See [AllTypes.unsignedShort].
-  static final unsignedShort = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.unsignedShort].
+  static final unsignedShort = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[6],
   );
 
-  /// See [AllTypes.char].
-  static final char = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.char].
+  static final char = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[7],
   );
 
-  /// See [AllTypes.integer].
-  static final integer = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.integer].
+  static final integer = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[8],
   );
 
-  /// See [AllTypes.unsignedInteger].
-  static final unsignedInteger = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.unsignedInteger].
+  static final unsignedInteger = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[9],
   );
 
-  /// See [AllTypes.long].
-  static final long = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.long].
+  static final long = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[10],
   );
 
-  /// See [AllTypes.unsignedLong].
-  static final unsignedLong = obx.QueryIntegerProperty<AllTypes>(
+  /// See [Sensor.unsignedLong].
+  static final unsignedLong = obx.QueryIntegerProperty<Sensor>(
     _entities[5].properties[11],
   );
 
-  /// See [AllTypes.float].
-  static final float = obx.QueryDoubleProperty<AllTypes>(
+  /// See [Sensor.float].
+  static final float = obx.QueryDoubleProperty<Sensor>(
     _entities[5].properties[12],
   );
 
-  /// See [AllTypes.doubleValue].
-  static final doubleValue = obx.QueryDoubleProperty<AllTypes>(
+  /// See [Sensor.doubleValue].
+  static final doubleValue = obx.QueryDoubleProperty<Sensor>(
     _entities[5].properties[13],
   );
 
-  /// See [AllTypes.date].
-  static final date = obx.QueryDateProperty<AllTypes>(
+  /// See [Sensor.date].
+  static final date = obx.QueryDateProperty<Sensor>(
     _entities[5].properties[14],
   );
 
-  /// See [AllTypes.dateNano].
-  static final dateNano = obx.QueryDateNanoProperty<AllTypes>(
+  /// See [Sensor.dateNano].
+  static final dateNano = obx.QueryDateNanoProperty<Sensor>(
     _entities[5].properties[15],
   );
 
-  /// See [AllTypes.dateUtc].
-  static final dateUtc = obx.QueryDateProperty<AllTypes>(
+  /// See [Sensor.dateUtc].
+  static final dateUtc = obx.QueryDateProperty<Sensor>(
     _entities[5].properties[16],
   );
 
-  /// See [AllTypes.dateNanoUtc].
-  static final dateNanoUtc = obx.QueryDateNanoProperty<AllTypes>(
+  /// See [Sensor.dateNanoUtc].
+  static final dateNanoUtc = obx.QueryDateNanoProperty<Sensor>(
     _entities[5].properties[17],
   );
 
-  /// See [AllTypes.strings].
-  static final strings = obx.QueryStringVectorProperty<AllTypes>(
+  /// See [Sensor.strings].
+  static final strings = obx.QueryStringVectorProperty<Sensor>(
     _entities[5].properties[18],
   );
 
-  /// See [AllTypes.longs].
-  static final longs = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.longs].
+  static final longs = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[19],
   );
 
-  /// See [AllTypes.doubles].
-  static final doubles = obx.QueryDoubleVectorProperty<AllTypes>(
+  /// See [Sensor.doubles].
+  static final doubles = obx.QueryDoubleVectorProperty<Sensor>(
     _entities[5].properties[20],
   );
 
-  /// See [AllTypes.bytes].
-  static final bytes = obx.QueryByteVectorProperty<AllTypes>(
+  /// See [Sensor.bytes].
+  static final bytes = obx.QueryByteVectorProperty<Sensor>(
     _entities[5].properties[21],
   );
 
-  /// See [AllTypes.chars].
-  static final chars = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.chars].
+  static final chars = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[22],
   );
 
-  /// See [AllTypes.shorts].
-  static final shorts = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.shorts].
+  static final shorts = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[23],
   );
 
-  /// See [AllTypes.integers].
-  static final integers = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.integers].
+  static final integers = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[24],
   );
 
-  /// See [AllTypes.floats].
-  static final floats = obx.QueryDoubleVectorProperty<AllTypes>(
+  /// See [Sensor.floats].
+  static final floats = obx.QueryDoubleVectorProperty<Sensor>(
     _entities[5].properties[25],
   );
 
-  /// See [AllTypes.int8List].
-  static final int8List = obx.QueryByteVectorProperty<AllTypes>(
+  /// See [Sensor.int8List].
+  static final int8List = obx.QueryByteVectorProperty<Sensor>(
     _entities[5].properties[26],
   );
 
-  /// See [AllTypes.uint8List].
-  static final uint8List = obx.QueryByteVectorProperty<AllTypes>(
+  /// See [Sensor.uint8List].
+  static final uint8List = obx.QueryByteVectorProperty<Sensor>(
     _entities[5].properties[27],
   );
 
-  /// See [AllTypes.int16List].
-  static final int16List = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.int16List].
+  static final int16List = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[28],
   );
 
-  /// See [AllTypes.uint16List].
-  static final uint16List = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.uint16List].
+  static final uint16List = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[29],
   );
 
-  /// See [AllTypes.int32List].
-  static final int32List = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.int32List].
+  static final int32List = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[30],
   );
 
-  /// See [AllTypes.uint32List].
-  static final uint32List = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.uint32List].
+  static final uint32List = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[31],
   );
 
-  /// See [AllTypes.int64List].
-  static final int64List = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.int64List].
+  static final int64List = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[32],
   );
 
-  /// See [AllTypes.uint64List].
-  static final uint64List = obx.QueryIntegerVectorProperty<AllTypes>(
+  /// See [Sensor.uint64List].
+  static final uint64List = obx.QueryIntegerVectorProperty<Sensor>(
     _entities[5].properties[33],
   );
 
-  /// See [AllTypes.float32List].
-  static final float32List = obx.QueryDoubleVectorProperty<AllTypes>(
+  /// See [Sensor.float32List].
+  static final float32List = obx.QueryDoubleVectorProperty<Sensor>(
     _entities[5].properties[34],
   );
 
-  /// See [AllTypes.float64List].
-  static final float64List = obx.QueryDoubleVectorProperty<AllTypes>(
+  /// See [Sensor.float64List].
+  static final float64List = obx.QueryDoubleVectorProperty<Sensor>(
     _entities[5].properties[35],
   );
 
-  /// See [AllTypes.flexMap].
-  static final flexMap = obx.QueryFlexMapProperty<AllTypes>(
+  /// See [Sensor.flexMap].
+  static final flexMap = obx.QueryFlexMapProperty<Sensor>(
     _entities[5].properties[36],
   );
 
-  /// See [AllTypes.flexList].
-  static final flexList = obx.QueryFlexVectorProperty<AllTypes>(
+  /// See [Sensor.flexList].
+  static final flexList = obx.QueryFlexVectorProperty<Sensor>(
     _entities[5].properties[37],
   );
 
-  /// See [AllTypes.flexMaps].
-  static final flexMaps = obx.QueryFlexVectorProperty<AllTypes>(
+  /// See [Sensor.flexMaps].
+  static final flexMaps = obx.QueryFlexVectorProperty<Sensor>(
     _entities[5].properties[38],
   );
 
-  /// See [AllTypes.flexValue].
-  static final flexValue = obx.QueryFlexValueProperty<AllTypes>(
+  /// See [Sensor.flexValue].
+  static final flexValue = obx.QueryFlexValueProperty<Sensor>(
     _entities[5].properties[39],
   );
 }

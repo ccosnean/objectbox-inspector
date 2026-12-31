@@ -2,9 +2,10 @@ import 'dart:typed_data';
 
 import 'package:objectbox/objectbox.dart';
 
-/// Has a property of every type that ObjectBox supports.
+/// Sample data for the inspector. Has a property of every type that ObjectBox
+/// supports, and each property is named after its type.
 @Entity()
-class AllTypes {
+class Sensor {
   @Id()
   int id = 0;
 
@@ -75,5 +76,5 @@ class AllTypes {
   @Property(type: PropertyType.flex)
   dynamic flexValue;
 
-  AllTypes({required this.name});
+  Sensor({required this.name});
 }

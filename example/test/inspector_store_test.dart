@@ -56,7 +56,7 @@ void main() {
     expect(
       {for (final b in getInspectableBoxes(store)) b.boxName: b.maxEntities},
       {
-        'AllTypes': 0,
+        'Sensor': 0,
         'Category': 0,
         'Comment': 2,
         'Post': 1,
