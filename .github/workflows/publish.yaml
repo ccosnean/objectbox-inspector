@@ -29,8 +29,10 @@ jobs:
     with:
       working-directory: objectbox_inspector
 
+  # Not at the same time as publish_inspector: both store their package archive
+  # under the same name in this run, so one could publish the archive of the other.
   publish_generator:
-    needs: [ci, check]
+    needs: [publish_inspector]
     permissions:
       id-token: write # Required for authentication using OIDC
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
@@ -46,6 +48,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+      - name: Check that both packages are on pub.dev
+        run: tool/check_published.sh "$GITHUB_REF_NAME"
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
