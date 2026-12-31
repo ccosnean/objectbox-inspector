@@ -201,4 +201,61 @@ void main() {
     await t.pumpAndSettle();
     expect(find.widgetWithText(TextFormField, '2'), findsOneWidget);
   });
+
+  testWidgets('filters by a date', (t) async {
+    await openDrawer(t, [
+      entity(1, [prop<DateTime?>('at', DateTime(2024, 3, 5, 10))]),
+      entity(2, [prop<DateTime?>('at', DateTime(2024, 3, 6, 10))]),
+      entity(3, [prop<DateTime?>('at', null)]),
+    ]);
+    await t.tap(find.text('Add condition'));
+    await t.pumpAndSettle();
+    await choose(t, 'id', 'at');
+    await t.enterText(find.byType(TextFormField), '2024-03-05');
+    await t.pumpAndSettle();
+    expect(visibleIds(t), [1]);
+    await choose(t, 'equal', 'greaterThan');
+    expect(visibleIds(t), [2]);
+  });
+
+  testWidgets('filters by an item of a list', (t) async {
+    await openDrawer(t, [
+      entity(1, [
+        prop<List<String>>('tags', ['a']),
+        prop<List<int>?>('n', [7]),
+      ]),
+      entity(2, [
+        prop<List<String>>('tags', ['b']),
+        prop<List<int>?>('n', null),
+      ]),
+    ]);
+    await t.tap(find.text('Add condition'));
+    await t.pumpAndSettle();
+    // Lists cannot be compared, so another operation is chosen.
+    await choose(t, 'id', 'tags');
+    expect(find.text('contains'), findsOneWidget);
+    expect(find.text('equal'), findsNothing);
+    await t.enterText(find.byType(TextFormField), 'b');
+    await t.pumpAndSettle();
+    expect(visibleIds(t), [2]);
+    await choose(t, 'tags', 'n');
+    await t.enterText(find.byType(TextFormField), '7');
+    await t.pumpAndSettle();
+    expect(visibleIds(t), [1]);
+  });
+
+  testWidgets('filters by the text of a flex value', (t) async {
+    await openDrawer(t, [
+      entity(1, [
+        prop<dynamic>('any', {'a': 1}),
+      ]),
+      entity(2, [prop<dynamic>('any', 'text')]),
+    ]);
+    await t.tap(find.text('Add condition'));
+    await t.pumpAndSettle();
+    await choose(t, 'id', 'any');
+    await t.enterText(find.byType(TextFormField), '"a"');
+    await t.pumpAndSettle();
+    expect(visibleIds(t), [1]);
+  });
 }

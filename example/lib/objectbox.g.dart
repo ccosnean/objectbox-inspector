@@ -14,6 +14,7 @@ import 'package:objectbox/internal.dart'
 import 'package:objectbox/objectbox.dart' as obx;
 import 'package:objectbox_flutter_libs/objectbox_flutter_libs.dart';
 
+import 'models/all_types.dart';
 import 'models/category.dart';
 import 'models/comment.dart';
 import 'models/post.dart';
@@ -329,6 +330,256 @@ final _entities = <obx_int.ModelEntity>[
     relations: <obx_int.ModelRelation>[],
     backlinks: <obx_int.ModelBacklink>[],
   ),
+  obx_int.ModelEntity(
+    id: const obx_int.IdUid(6, 1692570435114060117),
+    name: 'AllTypes',
+    lastPropertyId: const obx_int.IdUid(40, 7252852738261113456),
+    flags: 0,
+    properties: <obx_int.ModelProperty>[
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(1, 6817234903934907315),
+        name: 'id',
+        type: 6,
+        flags: 1,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(2, 5130029387916289680),
+        name: 'name',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(3, 3350227953823961559),
+        name: 'boolean',
+        type: 1,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(4, 7828528892889162147),
+        name: 'byte',
+        type: 2,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(5, 2755113978560073043),
+        name: 'unsignedByte',
+        type: 2,
+        flags: 8192,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(6, 6409795582447674096),
+        name: 'short',
+        type: 3,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(7, 7714714738059949880),
+        name: 'unsignedShort',
+        type: 3,
+        flags: 8192,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(8, 6103346251863853102),
+        name: 'char',
+        type: 4,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(9, 6851852052965789491),
+        name: 'integer',
+        type: 5,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(10, 4652267800485135402),
+        name: 'unsignedInteger',
+        type: 5,
+        flags: 8192,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(11, 6435194778477664493),
+        name: 'long',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(12, 16816098833259052),
+        name: 'unsignedLong',
+        type: 6,
+        flags: 8192,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(13, 7939416571758195918),
+        name: 'float',
+        type: 7,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(14, 4768201219590762662),
+        name: 'doubleValue',
+        type: 8,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(15, 4388222637358866247),
+        name: 'date',
+        type: 10,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(16, 6396729254375100454),
+        name: 'dateNano',
+        type: 12,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(17, 3568553650360589032),
+        name: 'dateUtc',
+        type: 10,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(18, 1989469600195170476),
+        name: 'dateNanoUtc',
+        type: 12,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(19, 7690904013884574071),
+        name: 'strings',
+        type: 30,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(20, 2495155982872270779),
+        name: 'longs',
+        type: 27,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(21, 8783658840733854892),
+        name: 'doubles',
+        type: 29,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(22, 8481340754615310368),
+        name: 'bytes',
+        type: 23,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(23, 7545960390170127930),
+        name: 'chars',
+        type: 25,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(24, 6911164954361937171),
+        name: 'shorts',
+        type: 24,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(25, 3117864799313545086),
+        name: 'integers',
+        type: 26,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(26, 9025469187094083706),
+        name: 'floats',
+        type: 28,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(27, 7136285105887868138),
+        name: 'int8List',
+        type: 23,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(28, 8674344270430344669),
+        name: 'uint8List',
+        type: 23,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(29, 4818043514627851668),
+        name: 'int16List',
+        type: 24,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(30, 6934638698069752534),
+        name: 'uint16List',
+        type: 24,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(31, 9195091274905113748),
+        name: 'int32List',
+        type: 26,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(32, 2228198158291220198),
+        name: 'uint32List',
+        type: 26,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(33, 8758353779479726219),
+        name: 'int64List',
+        type: 27,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(34, 7414669633434372914),
+        name: 'uint64List',
+        type: 27,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(35, 3074379572015692188),
+        name: 'float32List',
+        type: 28,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(36, 5708159984701190747),
+        name: 'float64List',
+        type: 29,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(37, 6642518791874997771),
+        name: 'flexMap',
+        type: 13,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(38, 5224457087164412270),
+        name: 'flexList',
+        type: 13,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(39, 811923325327638620),
+        name: 'flexMaps',
+        type: 13,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(40, 7252852738261113456),
+        name: 'flexValue',
+        type: 13,
+        flags: 0,
+      ),
+    ],
+    relations: <obx_int.ModelRelation>[],
+    backlinks: <obx_int.ModelBacklink>[],
+  ),
 ];
 
 /// Shortcut for [obx.Store.new] that passes [getObjectBoxModel] and for Flutter
@@ -374,7 +625,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
     // Typically, this is done with `dart run build_runner build`.
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(5, 7211387736415750871),
+    lastEntityId: const obx_int.IdUid(6, 1692570435114060117),
     lastIndexId: const obx_int.IdUid(5, 2293397364878150452),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),
@@ -780,6 +1031,333 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object;
       },
     ),
+    AllTypes: obx_int.EntityDefinition<AllTypes>(
+      model: _entities[5],
+      toOneRelations: (AllTypes object) => [],
+      toManyRelations: (AllTypes object) => {},
+      getId: (AllTypes object) => object.id,
+      setId: (AllTypes object, int id) {
+        object.id = id;
+      },
+      objectToFB: (AllTypes object, fb.Builder fbb) {
+        final nameOffset = fbb.writeString(object.name);
+        final stringsOffset = object.strings == null
+            ? null
+            : fbb.writeList(
+                object.strings!.map(fbb.writeString).toList(growable: false),
+              );
+        final longsOffset = object.longs == null
+            ? null
+            : fbb.writeListInt64(object.longs!);
+        final doublesOffset = object.doubles == null
+            ? null
+            : fbb.writeListFloat64(object.doubles!);
+        final bytesOffset = object.bytes == null
+            ? null
+            : fbb.writeListInt8(object.bytes!);
+        final charsOffset = object.chars == null
+            ? null
+            : fbb.writeListInt16(object.chars!);
+        final shortsOffset = object.shorts == null
+            ? null
+            : fbb.writeListInt16(object.shorts!);
+        final integersOffset = object.integers == null
+            ? null
+            : fbb.writeListInt32(object.integers!);
+        final floatsOffset = object.floats == null
+            ? null
+            : fbb.writeListFloat32(object.floats!);
+        final int8ListOffset = object.int8List == null
+            ? null
+            : fbb.writeListInt8(object.int8List!);
+        final uint8ListOffset = object.uint8List == null
+            ? null
+            : fbb.writeListInt8(object.uint8List!);
+        final int16ListOffset = object.int16List == null
+            ? null
+            : fbb.writeListInt16(object.int16List!);
+        final uint16ListOffset = object.uint16List == null
+            ? null
+            : fbb.writeListInt16(object.uint16List!);
+        final int32ListOffset = object.int32List == null
+            ? null
+            : fbb.writeListInt32(object.int32List!);
+        final uint32ListOffset = object.uint32List == null
+            ? null
+            : fbb.writeListInt32(object.uint32List!);
+        final int64ListOffset = object.int64List == null
+            ? null
+            : fbb.writeListInt64(object.int64List!);
+        final uint64ListOffset = object.uint64List == null
+            ? null
+            : fbb.writeListInt64(object.uint64List!);
+        final float32ListOffset = object.float32List == null
+            ? null
+            : fbb.writeListFloat32(object.float32List!);
+        final float64ListOffset = object.float64List == null
+            ? null
+            : fbb.writeListFloat64(object.float64List!);
+        final flexMapOffset = object.flexMap == null
+            ? null
+            : fbb.writeListInt8(obx_int.toFlexBuffer(object.flexMap!));
+        final flexListOffset = object.flexList == null
+            ? null
+            : fbb.writeListInt8(obx_int.toFlexBuffer(object.flexList!));
+        final flexMapsOffset = object.flexMaps == null
+            ? null
+            : fbb.writeListInt8(obx_int.toFlexBuffer(object.flexMaps!));
+        final flexValueOffset = object.flexValue == null
+            ? null
+            : fbb.writeListInt8(obx_int.toFlexBuffer(object.flexValue!));
+        fbb.startTable(41);
+        fbb.addInt64(0, object.id);
+        fbb.addOffset(1, nameOffset);
+        fbb.addBool(2, object.boolean);
+        fbb.addInt8(3, object.byte);
+        fbb.addInt8(4, object.unsignedByte);
+        fbb.addInt16(5, object.short);
+        fbb.addInt16(6, object.unsignedShort);
+        fbb.addUint16(7, object.char);
+        fbb.addInt32(8, object.integer);
+        fbb.addInt32(9, object.unsignedInteger);
+        fbb.addInt64(10, object.long);
+        fbb.addInt64(11, object.unsignedLong);
+        fbb.addFloat32(12, object.float);
+        fbb.addFloat64(13, object.doubleValue);
+        fbb.addInt64(14, object.date?.millisecondsSinceEpoch);
+        fbb.addInt64(
+          15,
+          object.dateNano == null
+              ? null
+              : object.dateNano!.microsecondsSinceEpoch * 1000,
+        );
+        fbb.addInt64(16, object.dateUtc?.millisecondsSinceEpoch);
+        fbb.addInt64(
+          17,
+          object.dateNanoUtc == null
+              ? null
+              : object.dateNanoUtc!.microsecondsSinceEpoch * 1000,
+        );
+        fbb.addOffset(18, stringsOffset);
+        fbb.addOffset(19, longsOffset);
+        fbb.addOffset(20, doublesOffset);
+        fbb.addOffset(21, bytesOffset);
+        fbb.addOffset(22, charsOffset);
+        fbb.addOffset(23, shortsOffset);
+        fbb.addOffset(24, integersOffset);
+        fbb.addOffset(25, floatsOffset);
+        fbb.addOffset(26, int8ListOffset);
+        fbb.addOffset(27, uint8ListOffset);
+        fbb.addOffset(28, int16ListOffset);
+        fbb.addOffset(29, uint16ListOffset);
+        fbb.addOffset(30, int32ListOffset);
+        fbb.addOffset(31, uint32ListOffset);
+        fbb.addOffset(32, int64ListOffset);
+        fbb.addOffset(33, uint64ListOffset);
+        fbb.addOffset(34, float32ListOffset);
+        fbb.addOffset(35, float64ListOffset);
+        fbb.addOffset(36, flexMapOffset);
+        fbb.addOffset(37, flexListOffset);
+        fbb.addOffset(38, flexMapsOffset);
+        fbb.addOffset(39, flexValueOffset);
+        fbb.finish(fbb.endTable());
+        return object.id;
+      },
+      objectFromFB: (obx.Store store, ByteData fbData) {
+        final buffer = fb.BufferContext(fbData);
+        final rootOffset = buffer.derefObject(0);
+        final dateValue = const fb.Int64Reader().vTableGetNullable(
+          buffer,
+          rootOffset,
+          32,
+        );
+        final dateNanoValue = const fb.Int64Reader().vTableGetNullable(
+          buffer,
+          rootOffset,
+          34,
+        );
+        final dateUtcValue = const fb.Int64Reader().vTableGetNullable(
+          buffer,
+          rootOffset,
+          36,
+        );
+        final dateNanoUtcValue = const fb.Int64Reader().vTableGetNullable(
+          buffer,
+          rootOffset,
+          38,
+        );
+        final nameParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGet(buffer, rootOffset, 6, '');
+        final object = AllTypes(name: nameParam)
+          ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
+          ..boolean = const fb.BoolReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            8,
+          )
+          ..byte = const fb.Int8Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            10,
+          )
+          ..unsignedByte = const fb.Int8Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            12,
+          )
+          ..short = const fb.Int16Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            14,
+          )
+          ..unsignedShort = const fb.Int16Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            16,
+          )
+          ..char = const fb.Uint16Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            18,
+          )
+          ..integer = const fb.Int32Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            20,
+          )
+          ..unsignedInteger = const fb.Int32Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            22,
+          )
+          ..long = const fb.Int64Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            24,
+          )
+          ..unsignedLong = const fb.Int64Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            26,
+          )
+          ..float = const fb.Float32Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            28,
+          )
+          ..doubleValue = const fb.Float64Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            30,
+          )
+          ..date = dateValue == null
+              ? null
+              : DateTime.fromMillisecondsSinceEpoch(dateValue)
+          ..dateNano = dateNanoValue == null
+              ? null
+              : DateTime.fromMicrosecondsSinceEpoch(
+                  (dateNanoValue / 1000).round(),
+                )
+          ..dateUtc = dateUtcValue == null
+              ? null
+              : DateTime.fromMillisecondsSinceEpoch(dateUtcValue, isUtc: true)
+          ..dateNanoUtc = dateNanoUtcValue == null
+              ? null
+              : DateTime.fromMicrosecondsSinceEpoch(
+                  (dateNanoUtcValue / 1000).round(),
+                  isUtc: true,
+                )
+          ..strings = const fb.ListReader<String>(
+            fb.StringReader(asciiOptimization: true),
+            lazy: false,
+          ).vTableGetNullable(buffer, rootOffset, 40)
+          ..longs = const fb.ListReader<int>(
+            fb.Int64Reader(),
+            lazy: false,
+          ).vTableGetNullable(buffer, rootOffset, 42)
+          ..doubles = const fb.ListReader<double>(
+            fb.Float64Reader(),
+            lazy: false,
+          ).vTableGetNullable(buffer, rootOffset, 44)
+          ..bytes = const fb.ListReader<int>(
+            fb.Int8Reader(),
+            lazy: false,
+          ).vTableGetNullable(buffer, rootOffset, 46)
+          ..chars = const fb.ListReader<int>(
+            fb.Uint16Reader(),
+            lazy: false,
+          ).vTableGetNullable(buffer, rootOffset, 48)
+          ..shorts = const fb.ListReader<int>(
+            fb.Int16Reader(),
+            lazy: false,
+          ).vTableGetNullable(buffer, rootOffset, 50)
+          ..integers = const fb.ListReader<int>(
+            fb.Int32Reader(),
+            lazy: false,
+          ).vTableGetNullable(buffer, rootOffset, 52)
+          ..floats = const fb.ListReader<double>(
+            fb.Float32Reader(),
+            lazy: false,
+          ).vTableGetNullable(buffer, rootOffset, 54)
+          ..int8List =
+              const fb.Int8ListReader(
+                    lazy: false,
+                  ).vTableGetNullable(buffer, rootOffset, 56)
+                  as Int8List?
+          ..uint8List =
+              const fb.Uint8ListReader(
+                    lazy: false,
+                  ).vTableGetNullable(buffer, rootOffset, 58)
+                  as Uint8List?
+          ..int16List = const obx_int.Int16ListReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            60,
+          )
+          ..uint16List = const obx_int.Uint16ListReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            62,
+          )
+          ..int32List = const obx_int.Int32ListReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            64,
+          )
+          ..uint32List = const obx_int.Uint32ListReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            66,
+          )
+          ..int64List = const obx_int.Int64ListReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            68,
+          )
+          ..uint64List = const obx_int.Uint64ListReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            70,
+          )
+          ..float32List = const obx_int.Float32ListReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            72,
+          )
+          ..float64List = const obx_int.Float64ListReader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            74,
+          )
+          ..flexMap = obx_int.flexBufferToMap(buffer, rootOffset, 76)
+          ..flexList = obx_int.flexBufferToList(buffer, rootOffset, 78)
+          ..flexMaps = obx_int.flexBufferToListOfMaps(buffer, rootOffset, 80)
+          ..flexValue = obx_int.fromFlexBuffer(buffer, rootOffset, 82);
+
+        return object;
+      },
+    ),
   };
 
   return obx_int.ModelDefinition(model, bindings);
@@ -991,5 +1569,188 @@ class Shape_ {
   /// See [Shape.name].
   static final name = obx.QueryStringProperty<Shape>(
     _entities[4].properties[1],
+  );
+}
+
+/// [AllTypes] entity fields to define ObjectBox queries.
+class AllTypes_ {
+  /// See [AllTypes.id].
+  static final id = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[0],
+  );
+
+  /// See [AllTypes.name].
+  static final name = obx.QueryStringProperty<AllTypes>(
+    _entities[5].properties[1],
+  );
+
+  /// See [AllTypes.boolean].
+  static final boolean = obx.QueryBooleanProperty<AllTypes>(
+    _entities[5].properties[2],
+  );
+
+  /// See [AllTypes.byte].
+  static final byte = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[3],
+  );
+
+  /// See [AllTypes.unsignedByte].
+  static final unsignedByte = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[4],
+  );
+
+  /// See [AllTypes.short].
+  static final short = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[5],
+  );
+
+  /// See [AllTypes.unsignedShort].
+  static final unsignedShort = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[6],
+  );
+
+  /// See [AllTypes.char].
+  static final char = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[7],
+  );
+
+  /// See [AllTypes.integer].
+  static final integer = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[8],
+  );
+
+  /// See [AllTypes.unsignedInteger].
+  static final unsignedInteger = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[9],
+  );
+
+  /// See [AllTypes.long].
+  static final long = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[10],
+  );
+
+  /// See [AllTypes.unsignedLong].
+  static final unsignedLong = obx.QueryIntegerProperty<AllTypes>(
+    _entities[5].properties[11],
+  );
+
+  /// See [AllTypes.float].
+  static final float = obx.QueryDoubleProperty<AllTypes>(
+    _entities[5].properties[12],
+  );
+
+  /// See [AllTypes.doubleValue].
+  static final doubleValue = obx.QueryDoubleProperty<AllTypes>(
+    _entities[5].properties[13],
+  );
+
+  /// See [AllTypes.date].
+  static final date = obx.QueryDateProperty<AllTypes>(
+    _entities[5].properties[14],
+  );
+
+  /// See [AllTypes.dateNano].
+  static final dateNano = obx.QueryDateNanoProperty<AllTypes>(
+    _entities[5].properties[15],
+  );
+
+  /// See [AllTypes.dateUtc].
+  static final dateUtc = obx.QueryDateProperty<AllTypes>(
+    _entities[5].properties[16],
+  );
+
+  /// See [AllTypes.dateNanoUtc].
+  static final dateNanoUtc = obx.QueryDateNanoProperty<AllTypes>(
+    _entities[5].properties[17],
+  );
+
+  /// See [AllTypes.strings].
+  static final strings = obx.QueryStringVectorProperty<AllTypes>(
+    _entities[5].properties[18],
+  );
+
+  /// See [AllTypes.longs].
+  static final longs = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[19],
+  );
+
+  /// See [AllTypes.doubles].
+  static final doubles = obx.QueryDoubleVectorProperty<AllTypes>(
+    _entities[5].properties[20],
+  );
+
+  /// See [AllTypes.bytes].
+  static final bytes = obx.QueryByteVectorProperty<AllTypes>(
+    _entities[5].properties[21],
+  );
+
+  /// See [AllTypes.chars].
+  static final chars = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[22],
+  );
+
+  /// See [AllTypes.shorts].
+  static final shorts = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[23],
+  );
+
+  /// See [AllTypes.integers].
+  static final integers = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[24],
+  );
+
+  /// See [AllTypes.floats].
+  static final floats = obx.QueryDoubleVectorProperty<AllTypes>(
+    _entities[5].properties[25],
+  );
+
+  /// See [AllTypes.int8List].
+  static final int8List = obx.QueryByteVectorProperty<AllTypes>(
+    _entities[5].properties[26],
+  );
+
+  /// See [AllTypes.uint8List].
+  static final uint8List = obx.QueryByteVectorProperty<AllTypes>(
+    _entities[5].properties[27],
+  );
+
+  /// See [AllTypes.int16List].
+  static final int16List = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[28],
+  );
+
+  /// See [AllTypes.uint16List].
+  static final uint16List = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[29],
+  );
+
+  /// See [AllTypes.int32List].
+  static final int32List = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[30],
+  );
+
+  /// See [AllTypes.uint32List].
+  static final uint32List = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[31],
+  );
+
+  /// See [AllTypes.int64List].
+  static final int64List = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[32],
+  );
+
+  /// See [AllTypes.uint64List].
+  static final uint64List = obx.QueryIntegerVectorProperty<AllTypes>(
+    _entities[5].properties[33],
+  );
+
+  /// See [AllTypes.float32List].
+  static final float32List = obx.QueryDoubleVectorProperty<AllTypes>(
+    _entities[5].properties[34],
+  );
+
+  /// See [AllTypes.float64List].
+  static final float64List = obx.QueryDoubleVectorProperty<AllTypes>(
+    _entities[5].properties[35],
   );
 }

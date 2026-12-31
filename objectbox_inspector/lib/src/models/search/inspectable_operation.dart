@@ -1,57 +1,47 @@
-import 'package:objectbox_inspector/src/models/search/inspectable_condition.dart';
+import 'package:objectbox_inspector/src/models/property_kind.dart';
 
 enum InspectableOperation {
-  equal(
-    supportedTypes: SupportedPropertyTypes.values,
-    requiresValue: true,
-  ),
-  notEqual(
-    supportedTypes: SupportedPropertyTypes.values,
-    requiresValue: true,
-  ),
-  contains(
-    supportedTypes: [SupportedPropertyTypes.string],
-    requiresValue: true,
-  ),
-  startsWith(
-    supportedTypes: [SupportedPropertyTypes.string],
-    requiresValue: true,
-  ),
-  endsWith(
-    supportedTypes: [SupportedPropertyTypes.string],
-    requiresValue: true,
-  ),
-  greaterThan(
-    supportedTypes: [SupportedPropertyTypes.int, SupportedPropertyTypes.double],
-    requiresValue: true,
-  ),
-  lessThan(
-    supportedTypes: [SupportedPropertyTypes.int, SupportedPropertyTypes.double],
-    requiresValue: true,
-  ),
-  greaterThanOrEqual(
-    supportedTypes: [SupportedPropertyTypes.int, SupportedPropertyTypes.double],
-    requiresValue: true,
-  ),
-  lessThanOrEqual(
-    supportedTypes: [SupportedPropertyTypes.int, SupportedPropertyTypes.double],
-    requiresValue: true,
-  ),
-  isNull(
-    supportedTypes: SupportedPropertyTypes.values,
-    requiresValue: false,
-  ),
-  isNotNull(
-    supportedTypes: SupportedPropertyTypes.values,
-    requiresValue: false,
-  ),
-  ;
+  equal(supportedTypes: _single),
+  notEqual(supportedTypes: _single),
 
-  final List<SupportedPropertyTypes> supportedTypes;
+  /// Part of a text, or an item of a list.
+  contains(
+    supportedTypes: [
+      PropertyKind.string,
+      PropertyKind.stringList,
+      PropertyKind.intList,
+      PropertyKind.doubleList,
+      PropertyKind.flex,
+    ],
+  ),
+  startsWith(supportedTypes: [PropertyKind.string]),
+  endsWith(supportedTypes: [PropertyKind.string]),
+  greaterThan(supportedTypes: _ordered),
+  lessThan(supportedTypes: _ordered),
+  greaterThanOrEqual(supportedTypes: _ordered),
+  lessThanOrEqual(supportedTypes: _ordered),
+  isNull(supportedTypes: PropertyKind.values, requiresValue: false),
+  isNotNull(supportedTypes: PropertyKind.values, requiresValue: false);
+
+  static const _ordered = [
+    PropertyKind.int,
+    PropertyKind.double,
+    PropertyKind.date,
+  ];
+  static const _single = [
+    PropertyKind.string,
+    PropertyKind.boolean,
+    ..._ordered,
+  ];
+
+  final List<PropertyKind> supportedTypes;
   final bool requiresValue;
 
   const InspectableOperation({
     required this.supportedTypes,
     this.requiresValue = true,
   });
+
+  static List<InspectableOperation> supporting(PropertyKind type) =>
+      values.where((o) => o.supportedTypes.contains(type)).toList();
 }

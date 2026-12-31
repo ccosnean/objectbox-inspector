@@ -3,6 +3,16 @@
 Update both packages together, then run `dart run build_runner build` again.
 
 * Supports ObjectBox 6 (tested with 6.0.0-rc.2), in addition to 5.3.1 and newer.
+* Supports editing all types that ObjectBox can store:
+  * All lists of `dart:typed_data`, such as `Uint8List` and `Float32List`.
+  * Flex properties, as JSON.
+  * Numbers are checked against the limits of their `PropertyType`. Unsigned numbers are shown as such, instead of as negative numbers.
+  * Dates keep their seconds, milliseconds, microseconds and UTC. They can also be typed.
+  * List items can be changed in place.
+* Supports searching dates, lists and flex properties.
+* Shows large lists, such as vectors, in parts.
+* Shows a `float` without rounding errors, so 0.1 instead of 0.10000000149011612.
+* Removes the dependency on `date_field`.
 * Adds a refresh button to boxes. Boxes also show current data and counts whenever they are opened, and are no longer all loaded when the inspector opens.
 * Search:
   * Nullable properties can be searched.

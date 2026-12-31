@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:objectbox/objectbox.dart';
 import 'package:objectbox_inspector/objectbox_inspector.dart';
 
+import 'models/all_types.dart';
 import 'models/category.dart';
 import 'models/comment.dart';
 import 'models/post.dart';
@@ -13,12 +14,391 @@ import 'models/user.dart';
 
 List<InspectableBox> getInspectableBoxes(Store store) {
   return [
+    buildAllTypesInspectableBox(store),
     buildCategoryInspectableBox(store),
     buildCommentInspectableBox(store),
     buildPostInspectableBox(store),
     buildShapeInspectableBox(store),
     buildUserInspectableBox(store),
   ];
+}
+
+InspectableBox buildAllTypesInspectableBox(Store store) {
+  final box = store.box<AllTypes>();
+
+  InspectableEntity inspect(AllTypes entity) {
+    return InspectableEntity(
+      id: entity.id,
+      properties: [
+        InspectableProperty<int>(
+          name: 'id',
+          value: entity.id,
+          objectBoxType: ObjectBoxType.long,
+        ),
+        InspectableProperty<String>(
+          name: 'name',
+          value: entity.name,
+          objectBoxType: ObjectBoxType.string,
+          onChanged: (value) {
+            entity.name = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<bool?>(
+          name: 'boolean',
+          value: entity.boolean,
+          objectBoxType: ObjectBoxType.bool,
+          onChanged: (value) {
+            entity.boolean = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'byte',
+          value: entity.byte,
+          objectBoxType: ObjectBoxType.byte,
+          onChanged: (value) {
+            entity.byte = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'unsignedByte',
+          value: entity.unsignedByte,
+          objectBoxType: ObjectBoxType.byte,
+          isUnsigned: true,
+          onChanged: (value) {
+            entity.unsignedByte = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'short',
+          value: entity.short,
+          objectBoxType: ObjectBoxType.short,
+          onChanged: (value) {
+            entity.short = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'unsignedShort',
+          value: entity.unsignedShort,
+          objectBoxType: ObjectBoxType.short,
+          isUnsigned: true,
+          onChanged: (value) {
+            entity.unsignedShort = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'char',
+          value: entity.char,
+          objectBoxType: ObjectBoxType.char,
+          onChanged: (value) {
+            entity.char = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'integer',
+          value: entity.integer,
+          objectBoxType: ObjectBoxType.int,
+          onChanged: (value) {
+            entity.integer = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'unsignedInteger',
+          value: entity.unsignedInteger,
+          objectBoxType: ObjectBoxType.int,
+          isUnsigned: true,
+          onChanged: (value) {
+            entity.unsignedInteger = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'long',
+          value: entity.long,
+          objectBoxType: ObjectBoxType.long,
+          onChanged: (value) {
+            entity.long = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<int?>(
+          name: 'unsignedLong',
+          value: entity.unsignedLong,
+          objectBoxType: ObjectBoxType.long,
+          isUnsigned: true,
+          onChanged: (value) {
+            entity.unsignedLong = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<double?>(
+          name: 'float',
+          value: entity.float,
+          objectBoxType: ObjectBoxType.float,
+          onChanged: (value) {
+            entity.float = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<double?>(
+          name: 'doubleValue',
+          value: entity.doubleValue,
+          objectBoxType: ObjectBoxType.double,
+          onChanged: (value) {
+            entity.doubleValue = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<DateTime?>(
+          name: 'date',
+          value: entity.date,
+          objectBoxType: ObjectBoxType.date,
+          onChanged: (value) {
+            entity.date = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<DateTime?>(
+          name: 'dateNano',
+          value: entity.dateNano,
+          objectBoxType: ObjectBoxType.dateNano,
+          onChanged: (value) {
+            entity.dateNano = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<DateTime?>(
+          name: 'dateUtc',
+          value: entity.dateUtc,
+          objectBoxType: ObjectBoxType.dateUtc,
+          onChanged: (value) {
+            entity.dateUtc = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<DateTime?>(
+          name: 'dateNanoUtc',
+          value: entity.dateNanoUtc,
+          objectBoxType: ObjectBoxType.dateNanoUtc,
+          onChanged: (value) {
+            entity.dateNanoUtc = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<String>?>(
+          name: 'strings',
+          value: entity.strings,
+          objectBoxType: ObjectBoxType.stringVector,
+          onChanged: (value) {
+            entity.strings = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<int>?>(
+          name: 'longs',
+          value: entity.longs,
+          objectBoxType: ObjectBoxType.longVector,
+          onChanged: (value) {
+            entity.longs = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<double>?>(
+          name: 'doubles',
+          value: entity.doubles,
+          objectBoxType: ObjectBoxType.doubleVector,
+          onChanged: (value) {
+            entity.doubles = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<int>?>(
+          name: 'bytes',
+          value: entity.bytes,
+          objectBoxType: ObjectBoxType.byteVector,
+          onChanged: (value) {
+            entity.bytes = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<int>?>(
+          name: 'chars',
+          value: entity.chars,
+          objectBoxType: ObjectBoxType.charVector,
+          onChanged: (value) {
+            entity.chars = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<int>?>(
+          name: 'shorts',
+          value: entity.shorts,
+          objectBoxType: ObjectBoxType.shortVector,
+          onChanged: (value) {
+            entity.shorts = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<int>?>(
+          name: 'integers',
+          value: entity.integers,
+          objectBoxType: ObjectBoxType.intVector,
+          onChanged: (value) {
+            entity.integers = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<double>?>(
+          name: 'floats',
+          value: entity.floats,
+          objectBoxType: ObjectBoxType.floatVector,
+          onChanged: (value) {
+            entity.floats = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Int8List?>(
+          name: 'int8List',
+          value: entity.int8List,
+          objectBoxType: ObjectBoxType.byteVector,
+          onChanged: (value) {
+            entity.int8List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Uint8List?>(
+          name: 'uint8List',
+          value: entity.uint8List,
+          objectBoxType: ObjectBoxType.byteVector,
+          onChanged: (value) {
+            entity.uint8List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Int16List?>(
+          name: 'int16List',
+          value: entity.int16List,
+          objectBoxType: ObjectBoxType.shortVector,
+          onChanged: (value) {
+            entity.int16List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Uint16List?>(
+          name: 'uint16List',
+          value: entity.uint16List,
+          objectBoxType: ObjectBoxType.shortVector,
+          onChanged: (value) {
+            entity.uint16List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Int32List?>(
+          name: 'int32List',
+          value: entity.int32List,
+          objectBoxType: ObjectBoxType.intVector,
+          onChanged: (value) {
+            entity.int32List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Uint32List?>(
+          name: 'uint32List',
+          value: entity.uint32List,
+          objectBoxType: ObjectBoxType.intVector,
+          onChanged: (value) {
+            entity.uint32List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Int64List?>(
+          name: 'int64List',
+          value: entity.int64List,
+          objectBoxType: ObjectBoxType.longVector,
+          onChanged: (value) {
+            entity.int64List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Uint64List?>(
+          name: 'uint64List',
+          value: entity.uint64List,
+          objectBoxType: ObjectBoxType.longVector,
+          onChanged: (value) {
+            entity.uint64List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Float32List?>(
+          name: 'float32List',
+          value: entity.float32List,
+          objectBoxType: ObjectBoxType.floatVector,
+          onChanged: (value) {
+            entity.float32List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Float64List?>(
+          name: 'float64List',
+          value: entity.float64List,
+          objectBoxType: ObjectBoxType.doubleVector,
+          onChanged: (value) {
+            entity.float64List = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<Map<String, dynamic>?>(
+          name: 'flexMap',
+          value: entity.flexMap,
+          objectBoxType: ObjectBoxType.flex,
+          onChanged: (value) {
+            entity.flexMap = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<dynamic>?>(
+          name: 'flexList',
+          value: entity.flexList,
+          objectBoxType: ObjectBoxType.flex,
+          onChanged: (value) {
+            entity.flexList = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<List<Map<String, dynamic>>?>(
+          name: 'flexMaps',
+          value: entity.flexMaps,
+          objectBoxType: ObjectBoxType.flex,
+          onChanged: (value) {
+            entity.flexMaps = value;
+            box.put(entity);
+          },
+        ),
+        InspectableProperty<dynamic>(
+          name: 'flexValue',
+          value: entity.flexValue,
+          objectBoxType: ObjectBoxType.flex,
+          onChanged: (value) {
+            entity.flexValue = value;
+            box.put(entity);
+          },
+        ),
+      ],
+    );
+  }
+
+  return InspectableBox(
+    boxName: 'AllTypes',
+    entityCounter: box.count,
+    entityGetter: () => box.getAll().map(inspect).toList(),
+  );
 }
 
 InspectableBox buildCategoryInspectableBox(Store store) {

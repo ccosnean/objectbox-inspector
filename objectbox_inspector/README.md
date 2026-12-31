@@ -11,35 +11,24 @@ This package provides a visual interface for all the classes annotated with `@En
 - [x] view boxes
 - [x] auto navigate to related entities
 - [x] view entities
-- [x] Edit non-relation & non-final entity properties
+- [x] Edit all non-relation & non-final entity properties
 - [x] Query entities by fields
 
-## Limitations
+### Supported types
 
-There are some types that the editor `DOES NOT` support yet.
+All types that ObjectBox can store can be viewed, edited and searched.
 
-- `Int8List`
-- `Uint8List`
-- `Int16List`
-- `Uint16List`
-- `Int32List`
-- `Uint32List`
-- `Int64List`
-- `Uint64List`
-- `Float32List`
-- `Float64List`
+| Type | Editing | Searching |
+| --- | --- | --- |
+| `bool`, `String` | yes | equality, for strings also parts |
+| `int`, `double` | within the limits of the `PropertyType`, including unsigned ones | equality and order |
+| `DateTime` | in the precision and time zone that is stored | equality and order, for example `2026-03-14` for the whole day |
+| `List<String>`, `List<int>`, `List<double>` and all lists of `dart:typed_data`, such as `Uint8List` | add, change and delete items | lists that contain an item |
+| Flex properties, such as `Map<String, dynamic>` | as JSON | text in the JSON |
 
-Also the `int` and `double` have the signed functionality, and this editor does not disable it for unsigned `PropertyType`'s. [described here](https://docs.objectbox.io/advanced/custom-types).
+Every nullable property can be set to `null`, and searched for `null`.
 
-
-> Note: they are still viewable.
-
-The Search is not complete yet. It only supports basic types.
-
-- `String`
-- `int`
-- `double`
-- `bool`
+Relations can be viewed and followed, but not edited or searched yet.
 
 ## Usage
 

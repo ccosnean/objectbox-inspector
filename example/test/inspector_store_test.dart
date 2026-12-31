@@ -55,7 +55,14 @@ void main() {
     store.box<Shape>().put(Shape(name: 'circle'));
     expect(
       {for (final b in getInspectableBoxes(store)) b.boxName: b.maxEntities},
-      {'Category': 0, 'Comment': 2, 'Post': 1, 'Shape': 1, 'User': 2},
+      {
+        'AllTypes': 0,
+        'Category': 0,
+        'Comment': 2,
+        'Post': 1,
+        'Shape': 1,
+        'User': 2,
+      },
     );
   });
 

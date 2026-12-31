@@ -1,25 +1,15 @@
 import 'package:objectbox_inspector/objectbox_inspector.dart';
+import 'package:objectbox_inspector/src/models/date_text.dart';
+import 'package:objectbox_inspector/src/models/number_format.dart';
+import 'package:objectbox_inspector/src/models/property_type.dart';
 import 'package:objectbox_inspector/src/models/search/inspectable_operation.dart';
-
-/// Will support more types in the future.
-enum SupportedPropertyTypes {
-  string(type: 'String'),
-  int(type: 'int'),
-  double(type: 'double'),
-  boolean(type: 'bool');
-
-  final String type;
-
-  const SupportedPropertyTypes({required this.type});
-
-  bool matches(InspectableProperty property) {
-    return property.type == type || property.type == '$type?';
-  }
-}
 
 class InspectableCondition {
   final InspectableProperty property;
   final InspectableOperation operation;
+
+  /// What to compare with: a [String], [num], [BigInt], [bool] or [DateText].
+  /// Null if no value was entered yet.
   final dynamic value;
 
   InspectableCondition({
@@ -42,18 +32,56 @@ class InspectableCondition {
     if (value == null) return true;
     if (stored == null) return operation == InspectableOperation.notEqual;
 
+    if (operation == InspectableOperation.contains) {
+      if (entityProperty.storedAs == ObjectBoxType.flex) {
+        return entityProperty.valueText.contains('$value');
+      }
+      if (stored is List) return stored.any((item) => _compare(item) == 0);
+      return '$stored'.contains('$value');
+    }
+
+    if (operation == InspectableOperation.startsWith) {
+      return '$stored'.startsWith('$value');
+    }
+    if (operation == InspectableOperation.endsWith) {
+      return '$stored'.endsWith('$value');
+    }
+
+    final order = _compare(stored);
+    if (operation == InspectableOperation.notEqual) return order != 0;
+    if (order == null) return false;
     return switch (operation) {
-      InspectableOperation.equal => stored == value,
-      InspectableOperation.notEqual => stored != value,
-      InspectableOperation.contains => '$stored'.contains('$value'),
-      InspectableOperation.startsWith => '$stored'.startsWith('$value'),
-      InspectableOperation.endsWith => '$stored'.endsWith('$value'),
-      InspectableOperation.greaterThan => stored > value,
-      InspectableOperation.lessThan => stored < value,
-      InspectableOperation.greaterThanOrEqual => stored >= value,
-      InspectableOperation.lessThanOrEqual => stored <= value,
-      InspectableOperation.isNull || InspectableOperation.isNotNull => true,
+      InspectableOperation.equal => order == 0,
+      InspectableOperation.greaterThan => order > 0,
+      InspectableOperation.lessThan => order < 0,
+      InspectableOperation.greaterThanOrEqual => order >= 0,
+      InspectableOperation.lessThanOrEqual => order <= 0,
+      _ => throw StateError('$operation was handled above'),
     };
+  }
+
+  /// Compares [stored] with [value], like a [Comparator]. Returns null if they
+  /// have no order, such as different types or NaN.
+  int? _compare(Object stored) {
+    final value = this.value;
+    final format = property.numberFormat;
+
+    if (value is DateText && stored is DateTime) {
+      if (stored.isBefore(value.start)) return -1;
+      return stored.isBefore(value.end) ? 0 : 1;
+    }
+    if (stored is int && format is IntegerFormat) {
+      return format
+          .interpret(stored)
+          .compareTo(value is BigInt ? value : BigInt.from(value as num));
+    }
+    if (stored is num && value is num) {
+      final other = format is DecimalFormat ? format.round(value) : value;
+      if (stored == other) return 0;
+      if (stored < other) return -1;
+      return stored > other ? 1 : null;
+    }
+    return stored == value ? 0 : null;
   }
 
   @override

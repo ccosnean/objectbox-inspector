@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:objectbox_inspector/objectbox_inspector.dart';
 import 'package:objectbox_inspector/src/box/search/fields/bool_field.dart';
-import 'package:objectbox_inspector/src/box/search/fields/double_text_field.dart';
-import 'package:objectbox_inspector/src/box/search/fields/int_text_field.dart';
+import 'package:objectbox_inspector/src/box/search/fields/date_search_field.dart';
+import 'package:objectbox_inspector/src/box/search/fields/number_search_field.dart';
 import 'package:objectbox_inspector/src/box/search/fields/string_text_field.dart';
+import 'package:objectbox_inspector/src/models/property_kind.dart';
+import 'package:objectbox_inspector/src/models/property_type.dart';
 import 'package:objectbox_inspector/src/models/search/inspectable_condition.dart';
 import 'package:objectbox_inspector/src/models/search/inspectable_operation.dart';
 
@@ -38,34 +40,18 @@ class _ConditionRowState extends State<ConditionRow> {
     selectedOperation = widget.condition.operation;
     value = widget.condition.value;
 
-    _updateSupportedPropertiesAndOperations();
+    supportedProperties =
+        widget.properties.where((p) => PropertyKind.of(p) != null).toList();
+    _updateSupportedOperations();
   }
 
-  void _updateSupportedPropertiesAndOperations() {
-    List<SupportedPropertyTypes> supportedTypes;
-    if (selectedOperation != null) {
-      supportedTypes = selectedOperation!.supportedTypes;
-    } else {
-      supportedTypes = widget.condition.operation.supportedTypes;
+  void _updateSupportedOperations() {
+    supportedOperations = InspectableOperation.supporting(
+      PropertyKind.of(selectedProperty!)!,
+    );
+    if (!supportedOperations.contains(selectedOperation)) {
+      selectedOperation = supportedOperations.first;
     }
-
-    supportedProperties =
-        widget.properties
-            .where((prop) => supportedTypes.any((type) => type.matches(prop)))
-            .toList();
-
-    if (!supportedProperties.contains(selectedProperty)) {
-      selectedProperty = supportedProperties.first;
-    }
-
-    supportedOperations =
-        InspectableOperation.values
-            .where(
-              (operation) => operation.supportedTypes.any(
-                (type) => type.matches(selectedProperty!),
-              ),
-            )
-            .toList();
   }
 
   void _updateCondition() {
@@ -98,7 +84,7 @@ class _ConditionRowState extends State<ConditionRow> {
               setState(() {
                 selectedProperty = propName;
                 value = null;
-                _updateSupportedPropertiesAndOperations();
+                _updateSupportedOperations();
               });
 
               _updateCondition();
@@ -126,8 +112,6 @@ class _ConditionRowState extends State<ConditionRow> {
                 selectedOperation = InspectableOperation.values.firstWhere(
                   (e) => e.name == operationName,
                 );
-
-                _updateSupportedPropertiesAndOperations();
               });
 
               _updateCondition();
@@ -160,56 +144,32 @@ class _ConditionRowState extends State<ConditionRow> {
       return const SizedBox();
     }
 
-    switch (SupportedPropertyTypes.values
-        .where((type) => type.matches(selectedProperty!))
-        .firstOrNull) {
-      case SupportedPropertyTypes.string:
-        return StringTextField(
+    void onChanged(dynamic value) {
+      setState(() => this.value = value);
+      _updateCondition();
+    }
+
+    final property = selectedProperty!;
+    switch (PropertyKind.of(property)!) {
+      case PropertyKind.string || PropertyKind.stringList || PropertyKind.flex:
+        return StringTextField(initialValue: value, onChanged: onChanged);
+      case PropertyKind.boolean:
+        return BoolField(initialValue: value, onChanged: onChanged);
+      case PropertyKind.date:
+        return DateSearchField(
+          isUtc: property.isUtcDate,
           initialValue: value,
-          onChanged: (value) {
-            setState(() {
-              this.value = value;
-            });
-
-            _updateCondition();
-          },
+          onChanged: onChanged,
         );
-      case SupportedPropertyTypes.int:
-        return IntTextField(
+      case PropertyKind.int ||
+          PropertyKind.intList ||
+          PropertyKind.double ||
+          PropertyKind.doubleList:
+        return NumberSearchField(
+          format: property.numberFormat!,
           initialValue: value,
-          onChanged: (value) {
-            setState(() {
-              this.value = value;
-            });
-
-            _updateCondition();
-          },
+          onChanged: onChanged,
         );
-      case SupportedPropertyTypes.double:
-        return DoubleTextField(
-          initialValue: value,
-          onChanged: (value) {
-            setState(() {
-              this.value = value;
-            });
-
-            _updateCondition();
-          },
-        );
-
-      case SupportedPropertyTypes.boolean:
-        return BoolField(
-          initialValue: value,
-          onChanged: (value) {
-            setState(() {
-              this.value = value;
-            });
-
-            _updateCondition();
-          },
-        );
-      case null:
-        return const SizedBox();
     }
   }
 }

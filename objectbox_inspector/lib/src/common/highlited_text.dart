@@ -15,10 +15,7 @@ class HighlightedText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (highlight == null || highlight!.isEmpty) {
-      return Text(
-        text,
-        style: style,
-      );
+      return Text(text, style: style);
     }
 
     final cs = Theme.of(context).colorScheme;
@@ -42,11 +39,7 @@ class HighlightedText extends StatelessWidget {
         children.add(TextSpan(text: char, style: style));
       }
     }
-    return RichText(
-      text: TextSpan(
-        children: children,
-      ),
-    );
+    return RichText(text: TextSpan(children: children));
   }
 }
 
@@ -54,10 +47,7 @@ class _HighlightRange {
   final int start;
   final int end;
 
-  _HighlightRange({
-    required this.start,
-    required this.end,
-  });
+  _HighlightRange({required this.start, required this.end});
 
   @override
   String toString() {
@@ -75,10 +65,12 @@ extension _HighlightIndexes on String {
       final index = copy.indexOf(highlightCopy);
       if (index == -1) break;
       final actualIndex = length - copy.length + index;
-      memo.add(_HighlightRange(
-        start: actualIndex,
-        end: actualIndex + highlight.length,
-      ));
+      memo.add(
+        _HighlightRange(
+          start: actualIndex,
+          end: actualIndex + highlight.length,
+        ),
+      );
       copy = copy.substring(index + highlight.length);
     }
 

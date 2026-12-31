@@ -20,9 +20,17 @@ InspectableEntity entity(int id, [List<InspectableProperty> props = const []]) {
 InspectableProperty<T> prop<T>(
   String name,
   T? value, {
+  ObjectBoxType? storedAs,
+  bool isUnsigned = false,
   ValueChanged<dynamic>? onChanged,
 }) {
-  return InspectableProperty<T>(name: name, value: value, onChanged: onChanged);
+  return InspectableProperty<T>(
+    name: name,
+    value: value,
+    objectBoxType: storedAs,
+    isUnsigned: isUnsigned,
+    onChanged: onChanged,
+  );
 }
 
 InspectableBox boxOf(String name, List<InspectableEntity> entities) {

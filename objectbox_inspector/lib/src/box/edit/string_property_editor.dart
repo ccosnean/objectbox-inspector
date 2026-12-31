@@ -48,10 +48,9 @@ class _StringPropertyEditorState extends State<StringPropertyEditor> {
               });
             },
             decoration: InputDecoration(
+              hintText: isNull ? 'null' : null,
               border: const OutlineInputBorder(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(12),
-                ),
+                borderRadius: BorderRadius.all(Radius.circular(12)),
               ),
               suffixIcon: IconButton(
                 onPressed: () {

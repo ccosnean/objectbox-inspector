@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:example/models/all_types.dart';
 import 'package:example/models/user.dart';
 import 'package:example/models/post.dart';
 import 'package:example/models/comment.dart';
@@ -8,6 +9,8 @@ import 'package:example/repos/repos.dart';
 
 class DatabaseSeeder {
   static Future<void> seed() async {
+    _seedAllTypes();
+
     // Repos.instance.users.deleteAll();
     // Repos.instance.posts.deleteAll();
     // Repos.instance.comments.deleteAll();
@@ -22,6 +25,70 @@ class DatabaseSeeder {
     await _seedPosts();
     await _seedComments();
     await _seedShapes();
+  }
+
+  static void _seedAllTypes() {
+    final box = Repos.instance.store.box<AllTypes>();
+    if (!box.isEmpty()) return;
+
+    box.putMany([
+      AllTypes(name: 'Living room sensor')
+        ..boolean = true
+        ..byte = -12
+        ..unsignedByte = 200
+        ..short = -1200
+        ..unsignedShort = 60000
+        ..char = 65
+        ..integer = -120000
+        ..unsignedInteger = 4000000000
+        ..long = 1234567890123
+        ..unsignedLong = -1
+        ..float = 21.4
+        ..doubleValue = 0.1
+        ..date = DateTime(2026, 3, 14, 15, 9, 26, 535)
+        ..dateNano = DateTime(2026, 3, 14, 15, 9, 26, 535, 897)
+        ..dateUtc = DateTime.utc(2026, 3, 14, 15, 9, 26, 535)
+        ..dateNanoUtc = DateTime.utc(2026, 3, 14, 15, 9, 26, 535, 897)
+        ..strings = ['indoor', 'battery']
+        ..longs = [1, 2, 3]
+        ..doubles = [0.1, 0.2]
+        ..bytes = [-1, 2]
+        ..chars = [72, 105]
+        ..shorts = [-300, 300]
+        ..integers = [-70000, 70000]
+        ..floats = [0.1, 0.2]
+        ..int8List = Int8List.fromList([-128, 127])
+        ..uint8List = Uint8List.fromList(List.generate(256, (i) => i))
+        ..int16List = Int16List.fromList([-32768, 32767])
+        ..uint16List = Uint16List.fromList([0, 65535])
+        ..int32List = Int32List.fromList([-2147483648, 2147483647])
+        ..uint32List = Uint32List.fromList([0, 4294967295])
+        ..int64List = Int64List.fromList([1, -1])
+        ..uint64List = Uint64List.fromList([0, -1])
+        ..float32List = Float32List.fromList(
+          List.generate(384, (i) => (i * 37 % 200 - 100) / 100),
+        )
+        ..float64List = Float64List.fromList([0.1, 1e-7])
+        ..flexMap = {
+          'model': 'THX-2',
+          'firmware': 3,
+          'alerts': ['low battery'],
+          'position': {'x': 1.5, 'y': 2},
+        }
+        ..flexList = [1, 'two', true, null]
+        ..flexMaps = [
+          {'day': 'Mon', 'max': 23},
+          {'day': 'Tue', 'max': 21},
+        ]
+        ..flexValue = 'anything',
+      AllTypes(name: 'Garden sensor')
+        ..boolean = false
+        ..unsignedByte = 12
+        ..float = 8.5
+        ..date = DateTime(2026, 3, 15, 8)
+        ..strings = ['outdoor', 'solar'],
+      AllTypes(name: 'Empty'),
+    ]);
   }
 
   static Future<void> _seedCategories() async {

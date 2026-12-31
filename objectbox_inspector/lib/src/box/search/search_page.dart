@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:objectbox_inspector/objectbox_inspector.dart';
 import 'package:objectbox_inspector/src/box/search/condition_row.dart';
 import 'package:objectbox_inspector/src/box/search/widgets/and_card.dart';
+import 'package:objectbox_inspector/src/models/property_kind.dart';
 import 'package:objectbox_inspector/src/models/search/inspectable_condition.dart';
 import 'package:objectbox_inspector/src/models/search/inspectable_operation.dart';
 import 'package:objectbox_inspector/src/models/search/inspectable_query.dart';
@@ -21,10 +22,7 @@ class SearchPageArgs {
 class SearchPage extends StatefulWidget {
   final SearchPageArgs args;
 
-  const SearchPage({
-    super.key,
-    required this.args,
-  });
+  const SearchPage({super.key, required this.args});
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -51,10 +49,7 @@ class _SearchPageState extends State<SearchPage> {
       width: mq.size.width * 0.8,
       child: Scaffold(
         body: Padding(
-          padding: const EdgeInsets.only(
-            left: 20,
-            right: 20,
-          ),
+          padding: const EdgeInsets.only(left: 20, right: 20),
           child: CustomScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             slivers: [
@@ -81,9 +76,7 @@ class _SearchPageState extends State<SearchPage> {
                 separatorBuilder: (_, __) => const AndCard(),
                 itemCount: conditions.length,
               ),
-              const SliverToBoxAdapter(
-                child: SizedBox(height: 10),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 10)),
               SliverToBoxAdapter(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -99,9 +92,7 @@ class _SearchPageState extends State<SearchPage> {
                         },
                         child: Text(
                           'Remove condition',
-                          style: tt.bodyMedium?.copyWith(
-                            color: cs.error,
-                          ),
+                          style: tt.bodyMedium?.copyWith(color: cs.error),
                         ),
                       ),
                     TextButton(
@@ -109,7 +100,9 @@ class _SearchPageState extends State<SearchPage> {
                         setState(() {
                           conditions.add(
                             InspectableCondition(
-                              property: properties.first,
+                              property: properties.firstWhere(
+                                (p) => PropertyKind.of(p) != null,
+                              ),
                               operation: InspectableOperation.equal,
                               value: null,
                             ),
@@ -122,9 +115,7 @@ class _SearchPageState extends State<SearchPage> {
                   ],
                 ),
               ),
-              const SliverToBoxAdapter(
-                child: SizedBox(height: 160),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 160)),
             ],
           ),
         ),
@@ -133,10 +124,6 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void _applyQuery() {
-    widget.args.onQueryChanged(
-      InspectableQuery(
-        conditions: conditions,
-      ),
-    );
+    widget.args.onQueryChanged(InspectableQuery(conditions: conditions));
   }
 }

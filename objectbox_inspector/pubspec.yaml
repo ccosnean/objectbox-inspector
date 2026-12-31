@@ -12,7 +12,6 @@ dependencies:
     sdk: flutter
   objectbox: ">=5.3.1 <7.0.0"
   path: ^1.9.1
-  date_field: ^6.0.3
 
 dev_dependencies:
   flutter_test:
