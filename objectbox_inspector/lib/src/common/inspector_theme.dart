@@ -117,9 +117,7 @@ class InspectorTheme extends StatelessWidget {
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(8),
     );
-    const buttonText = TextStyle(fontSize: 15, fontWeight: FontWeight.w600);
-
-    return ThemeData(
+    final base = ThemeData(
       platform: app.platform,
       // As large on a computer as on a phone.
       visualDensity: VisualDensity.standard,
@@ -141,6 +139,15 @@ class InspectorTheme extends StatelessWidget {
         outlineVariant: colors.line,
         error: colors.error,
       ),
+    );
+    // These have the font of the platform.
+    final texts = base.textTheme;
+    final buttonText = texts.labelLarge!.copyWith(
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+    );
+
+    return base.copyWith(
       scaffoldBackgroundColor: colors.background,
       appBarTheme: AppBarTheme(
         toolbarHeight: 48,
@@ -153,7 +160,7 @@ class InspectorTheme extends StatelessWidget {
         shape: Border(bottom: BorderSide(color: colors.line)),
         iconTheme: IconThemeData(color: colors.text, size: 22),
         actionsIconTheme: IconThemeData(color: colors.text, size: 22),
-        titleTextStyle: TextStyle(
+        titleTextStyle: texts.titleLarge!.copyWith(
           color: colors.text,
           fontSize: 17,
           fontWeight: FontWeight.w600,
@@ -194,7 +201,7 @@ class InspectorTheme extends StatelessWidget {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: colors.text,
-        contentTextStyle: TextStyle(color: colors.background, fontSize: 14),
+        contentTextStyle: texts.bodyMedium!.copyWith(color: colors.background),
         shape: buttonShape,
       ),
     );

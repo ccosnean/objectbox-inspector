@@ -4,7 +4,12 @@
 
 This package provides a visual interface for all the classes annotated with `@Entity` in [ObjectBox](https://pub.dev/packages/objectbox).
 
-<img src="./assets/demo.gif" width="250"/>
+<p>
+  <img src="./assets/entity.png" width="200" alt="An entity with its properties"/>
+  <img src="./assets/editor.png" width="200" alt="Editing a flex property as JSON"/>
+  <img src="./assets/filter.png" width="200" alt="Filtering entities"/>
+  <img src="./assets/dark.png" width="200" alt="An entity in dark mode"/>
+</p>
 
 ## Features
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:objectbox_inspector/src/box/box_page.dart';
 import 'package:objectbox_inspector/src/common/inspector_theme.dart';
@@ -72,6 +73,45 @@ void main() {
       expect(text.cursorColor, colors.accent);
       await t.tap(find.text('Cancel'));
       await t.pumpAndSettle();
+    }
+  });
+
+  testWidgets('all texts except for values have the platform font', (t) async {
+    for (final (platform, font) in [
+      (TargetPlatform.android, 'Roboto'),
+      (TargetPlatform.iOS, 'CupertinoSystemText'),
+    ]) {
+      await t.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          theme: ThemeData(platform: platform),
+          home: BoxPage(
+            box: boxOf('Box', [
+              entity(1, [prop<String?>('a', 'b', onChanged: (_) {})]),
+            ]),
+          ),
+        ),
+      );
+      String? fontOf(String text) =>
+          t
+              .renderObject<RenderParagraph>(find.text(text).last)
+              .text
+              .style!
+              .fontFamily;
+      await t.tap(find.text('b'));
+      await t.pumpAndSettle();
+      expect(fontOf('b'), font);
+      // Titles have the display variant of the font on iOS.
+      expect(fontOf('Box'), startsWith(font.replaceAll('Text', '')));
+      expect(fontOf('"b"'), 'Menlo');
+      await t.longPress(find.text('a'));
+      await t.pumpAndSettle();
+      expect(fontOf('Copied a: "b"'), font);
+      await t.tap(find.text('a'));
+      await t.pumpAndSettle();
+      for (final text in ['Copy', 'Set to null', 'Cancel', 'Save']) {
+        expect(fontOf(text), font, reason: text);
+      }
     }
   });
 
