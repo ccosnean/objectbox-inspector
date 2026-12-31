@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call: # The publish workflows run this first.
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    name: Packages (Flutter ${{ matrix.flutter }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version that the packages support, and the latest stable.
+        flutter: ["3.29.0", "stable"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
+          cache: true
+
+      # `upgrade` instead of `get`: test with the newest allowed dependencies,
+      # as these are what users of the packages get.
+      - name: Get inspector dependencies
+        working-directory: objectbox_inspector
+        run: flutter pub upgrade
+      - name: Analyze inspector
+        working-directory: objectbox_inspector
+        # Infos are deprecations in the newest Flutter that the oldest one
+        # supported here has no replacement for.
+        run: flutter analyze --no-fatal-infos
+      - name: Test inspector
+        working-directory: objectbox_inspector
+        run: flutter test
+
+      - name: Get generator dependencies
+        if: ${{ !cancelled() }}
+        working-directory: objectbox_inspector_generator
+        run: flutter pub upgrade
+      - name: Analyze generator
+        if: ${{ !cancelled() }}
+        working-directory: objectbox_inspector_generator
+        run: dart analyze
+      - name: Test generator
+        if: ${{ !cancelled() }}
+        working-directory: objectbox_inspector_generator
+        run: dart test
+
+  example:
+    name: Example with a real store (Flutter ${{ matrix.flutter }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The version in example/.fvmrc, and the latest stable.
+        flutter: ["3.41.6", "stable"]
+    defaults:
+      run:
+        working-directory: example
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
+          cache: true
+      - name: Get dependencies
+        run: flutter pub get
+      - name: Get the native ObjectBox library
+        run: ../tool/fetch_objectbox_lib.sh
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+      - name: Check that the committed generated code is up to date
+        if: ${{ matrix.flutter != 'stable' }}
+        run: git diff --exit-code -- lib
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        run: flutter test

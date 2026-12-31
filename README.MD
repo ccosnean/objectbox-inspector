@@ -13,3 +13,16 @@ To release new version:
 
 NOTE:
     Keep the versions between `objectbox_inspector` & `objectbox_inspector_generator` the same.
+
+Pushing the tag runs all tests first, and publishes both packages only if they pass.
+
+## Tests
+
+```bash
+(cd objectbox_inspector && flutter test)
+(cd objectbox_inspector_generator && dart test)
+# With a real ObjectBox store, needs the native library:
+(cd example && flutter pub get && ../tool/fetch_objectbox_lib.sh && flutter test)
+```
+
+Tests named `KNOWN BUG: ...` pin down behaviour that is wrong today. When you fix the bug, change the expectation and drop the prefix.

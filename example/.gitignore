@@ -46,3 +46,6 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+
+# Native ObjectBox library for tests, see tool/fetch_objectbox_lib.sh
+/lib/libobjectbox.*

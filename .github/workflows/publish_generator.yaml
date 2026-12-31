@@ -7,7 +7,11 @@ on:
     - 'v[0-9]+.[0-9]+.[0-9]+' # tag pattern on pub.dev: 'v{{version}}'
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yaml
+
   publish:
+    needs: ci
     permissions:
       id-token: write # Required for authentication using OIDC
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
