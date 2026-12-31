@@ -54,6 +54,20 @@ jobs:
         working-directory: objectbox_inspector_generator
         run: dart test
 
+  watcher:
+    name: ObjectBox watcher
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tool/objectbox_watch
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test
+
   example:
     name: Example with a real store (Flutter ${{ matrix.flutter }})
     runs-on: ubuntu-latest

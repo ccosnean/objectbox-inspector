@@ -26,7 +26,7 @@ case "$(uname -s)-$(uname -m)" in
 esac
 
 tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
+trap 'rm -rf "${tmp:?}"' EXIT
 curl --fail --silent --show-error --location --retry 3 -o "$tmp/$archive" \
   "https://github.com/objectbox/objectbox-c/releases/download/v$version/$archive"
 case "$archive" in

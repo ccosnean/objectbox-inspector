@@ -1,0 +1,55 @@
+name: Watch ObjectBox
+
+# Tests the packages against the latest ObjectBox versions every week, and keeps
+# one issue labeled "objectbox-upgrade" open while something has to be done.
+#
+# GitHub disables scheduled workflows of public repositories after 60 days
+# without activity. Enable it again on the Actions page if that happens.
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watch-objectbox
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Test the latest ObjectBox versions
+        run: tool/watch_objectbox.sh "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v5
+        if: ${{ always() }}
+        with:
+          name: results
+          path: ${{ runner.temp }}/results
+
+  # Separate, so that no third-party code runs with permission to write issues.
+  report:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: results
+          path: results
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: tool/update_issue.sh results

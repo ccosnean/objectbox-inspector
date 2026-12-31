@@ -26,3 +26,11 @@ Pushing the tag runs all tests first, and publishes both packages only if they p
 ```
 
 Tests named `KNOWN BUG: ...` pin down behaviour that is wrong today. When you fix the bug, change the expectation and drop the prefix.
+
+## New ObjectBox versions
+
+The "Watch ObjectBox" workflow tests the packages against the latest stable and prerelease ObjectBox every week. It keeps an issue labeled `objectbox-upgrade` open while a stable version is excluded or fails, or a prerelease fails. To check a version yourself:
+
+```bash
+tool/test_against_objectbox.sh 5.3.2
+```
