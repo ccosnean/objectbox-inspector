@@ -1,5 +1,4 @@
-# Uncomment this line to define a global platform for your project
- platform :ios, '16.6'
+platform :ios, '16.6'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -40,5 +39,11 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    # Xcode 27 does not build for iOS versions before 15, which some pods still
+    # ask for. Without their own setting, they use the platform above.
+    target.build_configurations.each do |config|
+      minimum = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      config.build_settings.delete 'IPHONEOS_DEPLOYMENT_TARGET' if minimum.to_f < 15
+    end
   end
 end
