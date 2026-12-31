@@ -56,3 +56,10 @@ List<String> captureClipboard(WidgetTester tester) {
   );
   return copied;
 }
+
+/// Sets the size of the screen in logical pixels for the duration of a test.
+void setSize(WidgetTester tester, double width, double height) {
+  tester.view.physicalSize = Size(width, height);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}

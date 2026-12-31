@@ -1,22 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:objectbox_inspector/src/box/edit/buttons/nullable_button.dart';
+import 'package:objectbox_inspector/src/common/inspector_theme.dart';
 import 'package:objectbox_inspector/src/common/number_field.dart';
 import 'package:objectbox_inspector/src/models/number_format.dart';
 
-/// Edits a list of numbers or strings.
+/// Edits a list of numbers in the given [format], or of texts without one.
 class ListPropertyEditor extends StatefulWidget {
-  /// The format of the items, or null if they are strings.
   final NumberFormat? format;
-  final bool isNullable;
   final List? initialValue;
 
   /// Called with a new list for every change.
-  final ValueChanged<List?> onChanged;
+  final ValueChanged<List> onChanged;
 
   const ListPropertyEditor({
     super.key,
     required this.format,
-    required this.isNullable,
     required this.initialValue,
     required this.onChanged,
   });
@@ -31,8 +28,10 @@ class _ListPropertyEditorState extends State<ListPropertyEditor> {
   late final List items = [...?widget.initialValue];
   late bool isNull = widget.initialValue == null;
 
-  /// The item that is edited, or null to add a new one.
+  /// The index of the item that is being changed.
   int? selected;
+
+  /// Vectors can have thousands of items.
   int visibleCount = 50;
 
   @override
@@ -66,115 +65,138 @@ class _ListPropertyEditorState extends State<ListPropertyEditor> {
     });
   }
 
+  /// Whether there is an item that was typed but not added yet. A text can also
+  /// be changed to an empty one.
+  bool get _isPending =>
+      controller.text.isNotEmpty || (selected != null && widget.format == null);
+
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tt = Theme.of(context).textTheme;
+    // Part of the form of the sheet, so that saving includes a pending item.
+    return FormField<void>(
+      validator: (_) {
+        if (!_isPending || itemForm.currentState!.validate()) return null;
+        return 'Invalid item';
+      },
+      onSaved: (_) {
+        if (_isPending) _submit();
+      },
+      builder:
+          (_) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 340),
+                  child: SingleChildScrollView(child: _buildItems(context)),
+                ),
+              ),
+              const SizedBox(height: 12),
+              _buildField(context),
+            ],
+          ),
+    );
+  }
+
+  Widget _buildItems(BuildContext context) {
+    final colors = InspectorColors.of(context);
+    if (items.isEmpty) {
+      return Text(
+        isNull ? 'null' : 'No items',
+        style: TextStyle(color: colors.muted, fontSize: 14),
+      );
+    }
+
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(8),
+    );
+    const padding = EdgeInsets.symmetric(horizontal: 4, vertical: 8);
+    final style = InspectorTheme.mono.copyWith(
+      color: widget.format == null ? colors.string : colors.number,
+    );
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final (index, item) in items.take(visibleCount).indexed)
+          ChoiceChip(
+            label: Text(_format(item)),
+            labelStyle: style,
+            shape: shape,
+            side: BorderSide(
+              color: index == selected ? colors.accent : colors.line,
+            ),
+            backgroundColor: colors.background,
+            selectedColor: colors.tint,
+            selected: index == selected,
+            showCheckmark: false,
+            padding: padding,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            onSelected: (isSelected) {
+              setState(() {
+                selected = isSelected ? index : null;
+                controller.text = isSelected ? _format(item) : '';
+              });
+            },
+          ),
+        if (items.length > visibleCount)
+          ActionChip(
+            label: Text('${items.length - visibleCount} more'),
+            shape: shape,
+            side: BorderSide.none,
+            padding: padding,
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            backgroundColor: colors.field,
+            onPressed: () => setState(() => visibleCount += 200),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildField(BuildContext context) {
+    final colors = InspectorColors.of(context);
     final format = widget.format;
     final decoration = InputDecoration(
-      hintText: 'Add new item',
-      helperText: format?.hint,
-      helperMaxLines: 2,
-      errorMaxLines: 3,
-      border: const OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-      ),
-      suffixIcon: IconButton(
-        onPressed: _submit,
-        tooltip: selected == null ? 'Add item' : 'Change item',
-        icon: Icon(selected == null ? Icons.add : Icons.check),
-      ),
+      hintText: selected == null ? 'New item' : 'Empty text',
     );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Part of the form of the dialog, so that saving also includes an item
-        // that was typed but not added yet.
-        FormField<void>(
-          validator: (_) {
-            if (controller.text.isEmpty) return null;
-            return itemForm.currentState!.validate() ? null : 'Invalid item';
-          },
-          onSaved: (_) {
-            if (controller.text.isNotEmpty) _submit();
-          },
-          builder:
-              (_) => Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Form(
-                      key: itemForm,
-                      child:
-                          format == null
-                              ? TextFormField(
-                                controller: controller,
-                                decoration: decoration,
-                                onFieldSubmitted: (_) => _submit(),
-                              )
-                              : NumberField(
-                                controller: controller,
-                                format: format,
-                                isRequired: true,
-                                decoration: decoration,
-                                onChanged: (_) {},
-                                onSubmitted: _submit,
-                              ),
+        Expanded(
+          child: Form(
+            key: itemForm,
+            child:
+                format == null
+                    ? TextFormField(
+                      controller: controller,
+                      style: const TextStyle(fontSize: 16),
+                      decoration: decoration,
+                      onFieldSubmitted: (_) => _submit(),
+                    )
+                    : NumberField(
+                      controller: controller,
+                      format: format,
+                      isRequired: true,
+                      decoration: decoration,
+                      onChanged: (_) {},
+                      onSubmitted: _submit,
                     ),
-                  ),
-                  if (widget.isNullable)
-                    Padding(
-                      padding: const EdgeInsets.only(left: 8, top: 4),
-                      child: NullableButton(
-                        isNull: isNull,
-                        onPressed: () {
-                          FocusScope.of(context).unfocus();
-                          setState(() {
-                            items.clear();
-                            selected = null;
-                            isNull = true;
-                            controller.clear();
-                          });
-                          widget.onChanged(null);
-                        },
-                      ),
-                    ),
-                ],
-              ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text(
-            isNull ? 'null' : '${items.length} items',
-            style: tt.bodySmall,
           ),
         ),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final (index, item) in items.take(visibleCount).indexed)
-              InputChip(
-                label: Text(_format(item), style: tt.bodyMedium),
-                selected: index == selected,
-                showCheckmark: false,
-                onPressed: () {
-                  setState(() {
-                    selected = index == selected ? null : index;
-                    controller.text = selected == null ? '' : _format(item);
-                  });
-                },
-                deleteIcon: Icon(Icons.delete, color: cs.error),
-                onDeleted: () => _update(() => items.removeAt(index)),
-              ),
-            if (items.length > visibleCount)
-              ActionChip(
-                label: Text('${items.length - visibleCount} more'),
-                onPressed: () => setState(() => visibleCount += 200),
-              ),
-          ],
+        const SizedBox(width: 8),
+        FilledButton.tonal(
+          onPressed: _submit,
+          style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+          child: Text(selected == null ? 'Add' : 'Change'),
         ),
+        if (selected case final index?)
+          IconButton(
+            onPressed: () => _update(() => items.removeAt(index)),
+            tooltip: 'Delete item',
+            color: colors.error,
+            icon: const Icon(Icons.delete_outline),
+          ),
       ],
     );
   }

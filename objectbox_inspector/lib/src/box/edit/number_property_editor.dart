@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:objectbox_inspector/src/box/edit/buttons/nullable_button.dart';
 import 'package:objectbox_inspector/src/common/number_field.dart';
 import 'package:objectbox_inspector/src/models/number_format.dart';
 
@@ -41,45 +40,17 @@ class _NumberPropertyEditorState extends State<NumberPropertyEditor> {
     } else if (widget.format.validate(text) == null) {
       widget.onChanged(widget.format.parse(text));
     }
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: NumberField(
-            controller: controller,
-            format: widget.format,
-            isRequired: !widget.isNullable,
-            autofocus: true,
-            decoration: InputDecoration(
-              hintText: widget.isNullable ? 'null' : null,
-              helperText: widget.format.hint,
-              helperMaxLines: 2,
-              errorMaxLines: 3,
-              border: const OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-              ),
-            ),
-            onChanged: _onChanged,
-          ),
-        ),
-        if (widget.isNullable)
-          Padding(
-            padding: const EdgeInsets.only(left: 8, top: 4),
-            child: NullableButton(
-              isNull: controller.text.isEmpty,
-              onPressed: () {
-                controller.clear();
-                FocusScope.of(context).unfocus();
-                _onChanged('');
-              },
-            ),
-          ),
-      ],
+    return NumberField(
+      controller: controller,
+      format: widget.format,
+      isRequired: !widget.isNullable,
+      autofocus: true,
+      decoration: InputDecoration(hintText: widget.isNullable ? 'null' : null),
+      onChanged: _onChanged,
     );
   }
 }

@@ -1,120 +1,87 @@
 import 'package:flutter/material.dart';
 import 'package:objectbox_inspector/objectbox_inspector.dart';
-import 'package:objectbox_inspector/src/box/tiles/property_row.dart';
+import 'package:objectbox_inspector/src/box/tiles/property_value.dart';
+import 'package:objectbox_inspector/src/common/inspector_row.dart';
+import 'package:objectbox_inspector/src/common/inspector_theme.dart';
 
-class EntityListTile extends StatefulWidget {
+/// The line of an entity: its id and its first property.
+class EntityListTile extends StatelessWidget {
   final InspectableEntity entity;
+
+  /// Whether the relation that opened the page refers to this entity.
   final bool isSelected;
+  final bool isExpanded;
+  final VoidCallback onTap;
+
   const EntityListTile({
     super.key,
     required this.entity,
     required this.isSelected,
+    required this.isExpanded,
+    required this.onTap,
   });
 
   @override
-  State<EntityListTile> createState() => _EntityListTileState();
-}
-
-class _EntityListTileState extends State<EntityListTile> {
-  bool isExpanded = false;
-
-  @override
   Widget build(BuildContext context) {
-    final props = isExpanded
-        ? widget.entity.properties
-        : widget.entity.properties.sublist(1).take(1).toList();
-    if (props.isEmpty) {
-      props.add(widget.entity.properties.first);
-    }
-    final tt = Theme.of(context).textTheme;
-    final cs = Theme.of(context).colorScheme;
+    final colors = InspectorColors.of(context);
+    // The id comes first.
+    final property = entity.properties.elementAtOrNull(1);
 
-    return Padding(
-      padding: const EdgeInsets.only(
-        left: 16,
-        right: 16,
-        bottom: 4,
-        top: 4,
-      ),
-      child: Card(
-        elevation: 2,
-        child: Material(
-          color: Colors.transparent,
-          clipBehavior: Clip.hardEdge,
-          borderRadius: BorderRadius.circular(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(
-                height: 50,
-                decoration: BoxDecoration(
-                  color: widget.isSelected
-                      ? cs.primaryContainer
-                      : cs.onSurface.withValues(alpha: 0.1),
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(12),
-                    topRight: Radius.circular(12),
-                  ),
-                ),
-                margin: const EdgeInsets.only(
-                  top: 0,
-                ),
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: () {
-                      setState(() {
-                        isExpanded = !isExpanded;
-                      });
-                    },
-                    child: Row(
-                      children: [
-                        const SizedBox(width: 12),
-                        Text(
-                          "ID: ",
-                          style: tt.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            widget.entity.id.toString(),
-                            style: tt.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.blue,
-                            ),
-                            maxLines: 1,
-                          ),
-                        ),
-                        Icon(
-                          isExpanded ? Icons.expand_less : Icons.expand_more,
-                          color: cs.onSurface,
-                        ),
-                        const SizedBox(width: 12),
-                      ],
-                    ),
-                  ),
-                ),
+    return Semantics(
+      expanded: isExpanded,
+      child: InspectorRow(
+        color: isSelected || isExpanded ? colors.tint : null,
+        onTap: onTap,
+        child: Row(
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 24),
+              child: Text(
+                '${entity.id}',
+                style: InspectorTheme.mono.copyWith(color: colors.muted),
               ),
-              Padding(
-                padding: const EdgeInsets.only(
-                  left: 6,
-                  right: 6,
-                  bottom: 2,
-                  top: 2,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final property in props)
-                      PropertyRow(property: property),
-                  ],
-                ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child:
+                  property == null
+                      ? const SizedBox()
+                      : _title(property, colors),
+            ),
+            const SizedBox(width: 12),
+            Icon(
+              isExpanded ? Icons.expand_less : Icons.expand_more,
+              size: 20,
+              color: colors.muted,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _title(InspectableProperty property, InspectorColors colors) {
+    final value = property.value;
+    final muted = TextStyle(color: colors.muted, fontWeight: FontWeight.normal);
+    return Text.rich(
+      value is String
+          ? TextSpan(text: value)
+          // Without its name, most other values say little.
+          : TextSpan(
+            children: [
+              TextSpan(text: '${property.name}  ', style: muted),
+              TextSpan(
+                text: PropertyValue.textOf(property),
+                style: value == null && !property.isRelation ? muted : null,
               ),
             ],
           ),
-        ),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        color: colors.text,
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
       ),
     );
   }

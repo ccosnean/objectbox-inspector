@@ -2,6 +2,12 @@
 
 Update both packages together, then run `dart run build_runner build` again.
 
+* Compact new design:
+  * Every entity and every property is a single line. Tapping a property edits it in a sheet at the bottom of the screen, and holding it copies the value.
+  * The line of an open entity stays visible while its properties are scrolled.
+  * Active filters are shown above the entities. Adding one shows how many entities match while typing.
+  * Boxes can be searched right away.
+  * The inspector has its own colors, and follows only whether the app is light or dark.
 * Supports ObjectBox 6 (tested with 6.0.0-rc.2), in addition to 5.3.1 and newer.
 * Supports editing all types that ObjectBox can store:
   * All lists of `dart:typed_data`, such as `Uint8List` and `Float32List`.
@@ -17,7 +23,7 @@ Update both packages together, then run `dart run build_runner build` again.
 * Search:
   * Nullable properties can be searched.
   * A `null` value no longer matches every condition.
-  * Values are shown again when the search is reopened, and emptied when another property is picked.
+  * The value is emptied when another property is picked.
   * A `bool` condition no longer looks like `false` is selected before a value is picked.
 * Editing:
   * Emptying a nullable number sets it to `null`. Other invalid numbers are reported instead of silently saving the old value.

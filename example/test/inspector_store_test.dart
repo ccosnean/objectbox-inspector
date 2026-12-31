@@ -212,6 +212,8 @@ void main() {
     testWidgets('editing a value saves it to the store', (t) async {
       store.box<Shape>().put(Shape(name: 'circle'));
       await open(t, 'Shape');
+      await t.tap(find.text('circle'));
+      await t.pumpAndSettle();
       await t.tap(find.text('"circle"'));
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextFormField), 'square');
@@ -231,12 +233,13 @@ void main() {
       expect(find.widgetWithText(AppBar, 'User'), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
-      await t.ensureVisible(find.text('ToMany<Comment>(2)'));
+      await t.ensureVisible(find.text('comments'));
       await t.pumpAndSettle();
-      await t.tap(find.text('ToMany<Comment>(2)'));
+      await t.tap(find.text('comments'));
       await t.pumpAndSettle();
       expect(find.widgetWithText(AppBar, 'Comment'), findsOneWidget);
-      expect(find.text('"first"'), findsOneWidget);
+      expect(find.text('first'), findsOneWidget);
+      expect(find.text('second'), findsOneWidget);
     });
   });
 }

@@ -34,6 +34,21 @@ enum InspectableOperation {
     ..._ordered,
   ];
 
+  /// How a condition on a property of the given [kind] is written.
+  String labelFor(PropertyKind kind) => switch (this) {
+    equal => _ordered.contains(kind) ? '=' : 'is',
+    notEqual => _ordered.contains(kind) ? '≠' : 'is not',
+    contains => 'contains',
+    startsWith => 'starts with',
+    endsWith => 'ends with',
+    greaterThan => '>',
+    lessThan => '<',
+    greaterThanOrEqual => '≥',
+    lessThanOrEqual => '≤',
+    isNull => 'is null',
+    isNotNull => 'is not null',
+  };
+
   final List<PropertyKind> supportedTypes;
   final bool requiresValue;
 

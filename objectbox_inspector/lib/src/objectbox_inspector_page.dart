@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:objectbox_inspector/src/box_page_navigator.dart';
+import 'package:objectbox_inspector/objectbox_inspector.dart';
 import 'package:objectbox_inspector/src/box/tiles/box_list_tile.dart';
+import 'package:objectbox_inspector/src/box_page_navigator.dart';
+import 'package:objectbox_inspector/src/common/inspector_row.dart';
+import 'package:objectbox_inspector/src/common/inspector_theme.dart';
 
 import 'models/inspectable_box.dart';
 
@@ -34,103 +37,75 @@ class ObjectboxInspectorPage extends StatefulWidget {
 }
 
 class _ObjectboxInspectorPageState extends State<ObjectboxInspectorPage> {
-  final searchController = TextEditingController();
-  var boxes = <InspectableBox>[];
-  bool isSearching = false;
-  String? searchQuery;
-
-  @override
-  void initState() {
-    super.initState();
-    boxes = widget.boxes;
-    searchController.addListener(() {
-      setState(() {
-        searchQuery = searchController.text.toLowerCase();
-        if (searchQuery != null && searchQuery!.isNotEmpty) {
-          boxes =
-              widget.boxes
-                  .where(
-                    (box) => box.boxName.toLowerCase().contains(searchQuery!),
-                  )
-                  .toList();
-        } else {
-          boxes = widget.boxes;
-        }
-      });
-    });
-  }
-
-  @override
-  void dispose() {
-    searchController.dispose();
-    super.dispose();
-  }
+  String search = '';
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    final cs = Theme.of(context).colorScheme;
+    final boxes =
+        widget.boxes
+            .where(
+              (box) => box.boxName.toLowerCase().contains(search.toLowerCase()),
+            )
+            .toList();
 
-    return Scaffold(
-      body: CustomScrollView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        slivers: [
-          SliverAppBar(
-            title:
-                isSearching
-                    ? TextFormField(
-                      controller: searchController,
+    return InspectorTheme(
+      child: Builder(
+        builder: (context) {
+          final colors = InspectorColors.of(context);
+          return Scaffold(
+            appBar: AppBar(title: const Text('ObjectBox Inspector')),
+            body: Column(
+              children: [
+                InspectorRow(
+                  child: Center(
+                    child: TextField(
+                      style: const TextStyle(fontSize: 16),
+                      textInputAction: TextInputAction.search,
+                      autocorrect: false,
                       decoration: InputDecoration(
-                        hintText: 'Name contains...',
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide(color: cs.outline),
-                          borderRadius: BorderRadius.circular(12),
+                        hintText: 'Find a box',
+                        prefixIcon: Icon(Icons.search, color: colors.muted),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide.none,
                         ),
-                        contentPadding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-                        isDense: true,
                       ),
-                    )
-                    : const Text('ObjectBox Inspector'),
-            titleSpacing: 0,
-            centerTitle: true,
-            backgroundColor: cs.surface,
-            pinned: true,
-            actions: [
-              IconButton(
-                onPressed: () {
-                  setState(() {
-                    isSearching = !isSearching;
-                    if (!isSearching) {
-                      searchController.clear();
-                    }
-                  });
-                },
-                icon: Icon(isSearching ? Icons.close : Icons.search),
-              ),
-            ],
-          ),
-          SliverList.builder(
-            itemCount: boxes.length,
-            itemBuilder: (context, index) {
-              final box = boxes[index];
-
-              return BoxListTile(
-                box: box,
-                highlight: searchQuery,
-                onTap: () async {
-                  await BoxPageNavigator.push(context, box.boxName);
-                  // The number of entities may have changed.
-                  if (mounted) setState(() {});
-                },
-              );
-            },
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.only(bottom: mq.viewPadding.bottom + 20),
+                      onChanged: (text) => setState(() => search = text.trim()),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child:
+                      boxes.isEmpty && search.isNotEmpty
+                          ? Center(
+                            child: Text(
+                              'No box has that name',
+                              style: TextStyle(color: colors.muted),
+                            ),
+                          )
+                          : ListView.builder(
+                            keyboardDismissBehavior:
+                                ScrollViewKeyboardDismissBehavior.onDrag,
+                            itemCount: boxes.length,
+                            itemBuilder:
+                                (context, index) => BoxListTile(
+                                  box: boxes[index],
+                                  highlight: search,
+                                  onTap: () async {
+                                    await BoxPageNavigator.push(
+                                      context,
+                                      boxes[index].boxName,
+                                    );
+                                    // The number of entities may have changed.
+                                    if (mounted) setState(() {});
+                                  },
+                                ),
+                          ),
+                ),
+              ],
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }

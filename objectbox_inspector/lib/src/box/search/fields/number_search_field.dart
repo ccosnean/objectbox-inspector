@@ -39,14 +39,7 @@ class _NumberSearchFieldState extends State<NumberSearchField> {
       controller: controller,
       format: widget.format,
       isRequired: false,
-      decoration: InputDecoration(
-        hintText: isInteger ? 'Int Value' : 'Double Value',
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 12,
-        ),
-        border: InputBorder.none,
-      ),
+      autofocus: true,
       onChanged:
           (text) => widget.onChanged(
             isInteger ? BigInt.tryParse(text) : double.tryParse(text),

@@ -36,11 +36,7 @@ class _DateSearchFieldState extends State<DateSearchField> {
     return DateField(
       controller: controller,
       isUtc: widget.isUtc,
-      decoration: const InputDecoration(
-        hintText: 'YYYY-MM-DD hh:mm',
-        contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-        border: InputBorder.none,
-      ),
+      decoration: const InputDecoration(hintText: 'YYYY-MM-DD hh:mm'),
       onChanged:
           (text) =>
               widget.onChanged(DateText.tryParse(text, isUtc: widget.isUtc)),

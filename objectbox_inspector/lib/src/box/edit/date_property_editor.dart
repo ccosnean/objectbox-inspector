@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:objectbox_inspector/src/box/edit/buttons/nullable_button.dart';
 import 'package:objectbox_inspector/src/common/date_field.dart';
 import 'package:objectbox_inspector/src/models/date_text.dart';
 
@@ -59,43 +58,16 @@ class _DatePropertyEditorState extends State<DatePropertyEditor> {
     if (_validate(text) == null) {
       widget.onChanged(DateText.tryParse(text, isUtc: widget.isUtc)?.start);
     }
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: DateField(
-            controller: controller,
-            isUtc: widget.isUtc,
-            decoration: InputDecoration(
-              hintText: widget.isNullable ? 'null' : null,
-              helperText: widget.isUtc ? 'UTC' : 'Local time',
-              errorMaxLines: 3,
-              border: const OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-              ),
-            ),
-            validator: (text) => _validate(text!),
-            onChanged: _onChanged,
-          ),
-        ),
-        if (widget.isNullable)
-          Padding(
-            padding: const EdgeInsets.only(left: 8, top: 4),
-            child: NullableButton(
-              isNull: controller.text.isEmpty,
-              onPressed: () {
-                controller.clear();
-                FocusScope.of(context).unfocus();
-                _onChanged('');
-              },
-            ),
-          ),
-      ],
+    return DateField(
+      controller: controller,
+      isUtc: widget.isUtc,
+      decoration: InputDecoration(hintText: widget.isNullable ? 'null' : null),
+      validator: (text) => _validate(text!),
+      onChanged: _onChanged,
     );
   }
 }

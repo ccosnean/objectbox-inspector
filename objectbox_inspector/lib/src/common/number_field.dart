@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:objectbox_inspector/src/common/inspector_theme.dart';
 import 'package:objectbox_inspector/src/models/number_format.dart';
 
 /// A text field for a number of the given [format].
@@ -36,6 +37,7 @@ class NumberField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       autofocus: autofocus,
+      style: InspectorTheme.fieldText,
       decoration: decoration.copyWith(
         // The number keyboard of iOS has no minus.
         prefixIcon:

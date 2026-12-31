@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:objectbox_inspector/src/common/inspector_theme.dart';
 import 'package:objectbox_inspector/src/models/property_type.dart';
 
 /// Edits a flex property as JSON.
@@ -118,14 +119,7 @@ class _FlexPropertyEditorState extends State<FlexPropertyEditor> {
       smartQuotesType: SmartQuotesType.disabled,
       smartDashesType: SmartDashesType.disabled,
       autocorrect: false,
-      style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
-      decoration: const InputDecoration(
-        helperText: 'JSON',
-        errorMaxLines: 4,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
-        ),
-      ),
+      style: InspectorTheme.mono.copyWith(fontSize: 14),
       validator: (text) => _validate(text!),
       onChanged: (text) {
         if (_validate(text) == null) widget.onChanged(_parse(text));

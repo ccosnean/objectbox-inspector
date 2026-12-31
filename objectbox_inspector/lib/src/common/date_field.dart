@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:objectbox_inspector/src/common/inspector_theme.dart';
 import 'package:objectbox_inspector/src/models/date_text.dart';
 
 /// A text field for a date and time, which can also be picked.
@@ -60,6 +61,7 @@ class DateField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       autofocus: autofocus,
+      style: InspectorTheme.fieldText,
       keyboardType: TextInputType.datetime,
       // On a phone, microseconds only fit in a second line.
       minLines: 1,

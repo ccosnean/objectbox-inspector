@@ -77,7 +77,7 @@ class DecimalFormat extends NumberFormat {
   bool get allowsNegative => true;
 
   @override
-  String? get hint => isFloat32 ? 'Stored with about 7 digits' : null;
+  String? get hint => isFloat32 ? 'about 7 digits' : null;
 
   @override
   RegExp get typing => RegExp(

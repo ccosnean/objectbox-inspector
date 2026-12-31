@@ -30,6 +30,12 @@ Every nullable property can be set to `null`, and searched for `null`.
 
 Relations can be viewed and followed, but not edited or searched yet.
 
+### Using the inspector
+
+- Tap an entity to see its properties, and a property to edit it.
+- Hold a property, or right-click it on a computer, to copy its value.
+- Tap the filter button to show only the entities that match. Several filters can be combined.
+
 ## Usage
 
 To use the Objectbox Inspector, you need to add the `objectbox_inspector` and [objectbox_inspector_generator](https://pub.dev/packages/objectbox_inspector_generator) dependency to your project.

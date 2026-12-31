@@ -1,6 +1,7 @@
 import 'package:objectbox_inspector/objectbox_inspector.dart';
 import 'package:objectbox_inspector/src/models/date_text.dart';
 import 'package:objectbox_inspector/src/models/number_format.dart';
+import 'package:objectbox_inspector/src/models/property_kind.dart';
 import 'package:objectbox_inspector/src/models/property_type.dart';
 import 'package:objectbox_inspector/src/models/search/inspectable_operation.dart';
 
@@ -17,6 +18,22 @@ class InspectableCondition {
     required this.operation,
     required this.value,
   });
+
+  /// The condition as text, such as `age > 5`.
+  String get label {
+    final kind = PropertyKind.of(property)!;
+    final value = this.value;
+    return [
+      property.name,
+      operation.labelFor(kind),
+      if (operation.requiresValue)
+        switch (value) {
+          DateText() => value.text,
+          String() when kind != PropertyKind.flex => '"$value"',
+          _ => '$value',
+        },
+    ].join(' ');
+  }
 
   bool matches(InspectableEntity entity) {
     final entityProperty = entity.properties.firstWhere(

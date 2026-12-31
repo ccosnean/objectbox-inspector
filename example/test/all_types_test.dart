@@ -7,6 +7,7 @@ import 'package:example/objectbox.inspector.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:objectbox_inspector/objectbox_inspector.dart';
+import 'package:objectbox_inspector/src/box/edit/edit_property.dart';
 import 'package:objectbox_inspector/src/box/tiles/property_row.dart';
 
 void main() {
@@ -101,7 +102,7 @@ void main() {
         await openEditor(t, name);
         await t.enterText(find.byType(TextFormField), text);
         await save(t);
-        expect(find.byType(AlertDialog), findsOneWidget, reason: text);
+        expect(find.byType(EditPropertySheet), findsOneWidget, reason: text);
         expect(read(name).value, values.last);
         await t.pumpWidget(const SizedBox());
       }
@@ -142,14 +143,14 @@ void main() {
       await openEditor(t, name);
       for (final text in texts) {
         await t.enterText(field, text);
-        await t.tap(find.byTooltip('Add item'));
+        await t.tap(find.text('Add'));
         await t.pump();
       }
       if (invalid != null) {
         await t.enterText(field, invalid);
-        await t.tap(find.byTooltip('Add item'));
+        await t.tap(find.text('Add'));
         await save(t);
-        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(find.byType(EditPropertySheet), findsOneWidget);
         await t.enterText(field, '');
       }
       await save(t);
@@ -157,7 +158,7 @@ void main() {
 
       // Replace the first item by the second one, without confirming it.
       await openEditor(t, name);
-      await t.tap(find.byType(InputChip).first);
+      await t.tap(find.byType(ChoiceChip).first);
       await t.pump();
       await t.enterText(field, texts.last.isEmpty ? 'x' : texts.last);
       await save(t);
@@ -165,7 +166,9 @@ void main() {
       expect(read(name).value, replaced);
 
       await openEditor(t, name);
-      await t.tap(find.byIcon(Icons.delete).last);
+      await t.tap(find.byType(ChoiceChip).last);
+      await t.pump();
+      await t.tap(find.byTooltip('Delete item'));
       await t.pump();
       await save(t);
       expect(read(name).value, replaced.take(1));
@@ -203,7 +206,7 @@ void main() {
         await openEditor(t, name);
         await t.enterText(field, invalid);
         await save(t);
-        expect(find.byType(AlertDialog), findsOneWidget, reason: invalid);
+        expect(find.byType(EditPropertySheet), findsOneWidget, reason: invalid);
         await t.pumpWidget(const SizedBox());
       }
 
@@ -269,7 +272,7 @@ void main() {
       await openEditor(t, name);
       await t.enterText(field, invalid);
       await save(t);
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byType(EditPropertySheet), findsOneWidget);
       expect(read(name).value, value);
       await t.pumpWidget(const SizedBox());
 
@@ -291,7 +294,7 @@ void main() {
         .skip(1);
     for (final name in names) {
       await openEditor(t, name);
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byType(EditPropertySheet), findsOneWidget);
       expect(find.textContaining('Unsupported'), findsNothing, reason: name);
       await t.pumpWidget(const SizedBox());
     }

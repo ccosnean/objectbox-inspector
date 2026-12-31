@@ -13,6 +13,9 @@ enum PropertyKind {
   doubleList,
   flex;
 
+  bool get isList =>
+      this == stringList || this == intList || this == doubleList;
+
   /// Returns null for relations.
   static PropertyKind? of(InspectableProperty property) => switch (property
       .storedAs) {

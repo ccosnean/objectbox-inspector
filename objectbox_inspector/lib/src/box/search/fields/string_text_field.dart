@@ -14,11 +14,8 @@ class StringTextField extends StatelessWidget {
     return TextFormField(
       key: const ValueKey("String"),
       initialValue: initialValue,
-      decoration: const InputDecoration(
-        hintText: 'String Value',
-        contentPadding: EdgeInsets.symmetric(horizontal: 10),
-        border: InputBorder.none,
-      ),
+      autofocus: true,
+      style: const TextStyle(fontSize: 16),
       onChanged: onChanged,
     );
   }

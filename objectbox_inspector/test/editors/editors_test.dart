@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:objectbox_inspector/objectbox_inspector.dart';
-import 'package:objectbox_inspector/src/box/edit/buttons/nullable_button.dart';
 import 'package:objectbox_inspector/src/box/edit/edit_property.dart';
 
 import '../helpers.dart';
@@ -19,13 +18,11 @@ Future<List<dynamic>> pumpEditor(
   final changes = <dynamic>[];
   await t.pumpWidget(
     app(
-      SingleChildScrollView(
-        child: EditPropertyValue(
-          key: UniqueKey(),
-          property: property,
-          initialValue: property.value,
-          onChanged: changes.add,
-        ),
+      EditPropertyValue(
+        key: UniqueKey(),
+        property: property,
+        initialValue: property.value,
+        onChanged: changes.add,
       ),
     ),
   );
@@ -41,19 +38,20 @@ void main() {
     testWidgets('edits and clears', (t) async {
       final changes = await pumpEditor(t, prop<String>('p', 'old'));
       expect(find.text('old'), findsOneWidget);
-      expect(find.byType(NullableButton), findsNothing);
       await t.enterText(field, 'new');
       await t.tap(find.byIcon(Icons.clear));
       expect(changes, ['new', '']);
     });
 
-    testWidgets('can be set to null when nullable', (t) async {
-      final changes = await pumpEditor(t, prop<String?>('p', 'old'));
-      expect(find.text('null'), findsNothing);
-      await t.tap(find.byType(NullableButton));
-      await t.pump();
-      expect(changes, [null]);
+    testWidgets('tells null and an empty text apart', (t) async {
+      final changes = await pumpEditor(t, prop<String?>('p', null));
       expect(find.text('null'), findsOneWidget);
+      await t.enterText(field, 'a');
+      await t.enterText(field, '');
+      await t.pump();
+      expect(changes, ['a', '']);
+      expect(find.text('null'), findsNothing);
+      expect(find.text('Empty text'), findsOneWidget);
     });
   });
 
@@ -70,7 +68,6 @@ void main() {
         await t.enterText(field, '-$typed');
         expect(changes, [parsed, -parsed]);
         expect(changes.first.runtimeType, property.value.runtimeType);
-        expect(find.byType(NullableButton), findsNothing);
       });
 
       testWidgets('${property.type}: changes the sign', (t) async {
@@ -91,10 +88,12 @@ void main() {
 
       testWidgets('${nullable.type}: can be null', (t) async {
         final changes = await pumpEditor(t, nullable);
-        await t.tap(find.byType(NullableButton));
+        await t.enterText(field, '');
         await t.enterText(field, typed);
         await t.enterText(field, '');
         expect(changes, [null, parsed, null]);
+        await t.pump();
+        expect(find.text('null'), findsOneWidget);
       });
     }
 
@@ -104,7 +103,6 @@ void main() {
         prop<int>('p', -56, storedAs: ObjectBoxType.byte, isUnsigned: true),
       );
       expect(text(t), '200');
-      expect(find.text('0 to 255'), findsOneWidget);
       expect(find.byTooltip('Change sign'), findsNothing);
       await t.enterText(field, '-1');
       await t.enterText(field, '256');
@@ -140,21 +138,19 @@ void main() {
   });
 
   group('bool', () {
-    testWidgets('toggles', (t) async {
+    testWidgets('picks true or false', (t) async {
       final changes = await pumpEditor(t, prop<bool>('p', false));
-      await t.tap(find.byType(Switch));
-      await t.pumpAndSettle();
+      expect(find.text('null'), findsNothing);
+      await t.tap(find.text('false'));
+      expect(changes, isEmpty, reason: 'it is false already');
+      await t.tap(find.text('true'));
       expect(changes, [true]);
-      expect(find.text('true'), findsOneWidget);
-      expect(find.byType(NullableButton), findsNothing);
     });
 
-    testWidgets('can be set to null when nullable', (t) async {
+    testWidgets('can be null when nullable', (t) async {
       final changes = await pumpEditor(t, prop<bool?>('p', true));
-      await t.tap(find.byType(NullableButton));
-      await t.pump();
+      await t.tap(find.text('null'));
       expect(changes, [null]);
-      expect(find.text('null'), findsOneWidget);
     });
   });
 
@@ -174,7 +170,6 @@ void main() {
         prop<DateTime>('p', date, storedAs: ObjectBoxType.dateNano),
       );
       expect(text(t), '2024-03-05 10:20:30.456789');
-      expect(find.text('Local time'), findsOneWidget);
       await pickDay(t, '15');
       await t.tap(find.text('PM'));
       await t.tap(find.text('OK'));
@@ -221,7 +216,6 @@ void main() {
           storedAs: ObjectBoxType.dateUtc,
         ),
       );
-      expect(find.text('UTC'), findsOneWidget);
       await t.enterText(field, '2024-03-06');
       expect(changes, [DateTime.utc(2024, 3, 6)]);
     });
@@ -229,11 +223,10 @@ void main() {
     testWidgets('can be cleared only when nullable', (t) async {
       final date = DateTime(2024, 3, 5);
       var changes = await pumpEditor(t, prop<DateTime>('p', date));
-      expect(find.byType(NullableButton), findsNothing);
       await t.enterText(field, '');
       expect(changes, isEmpty);
       changes = await pumpEditor(t, prop<DateTime?>('p', date));
-      await t.tap(find.byType(NullableButton));
+      await t.enterText(field, '');
       expect(changes, [null]);
     });
   });
@@ -241,7 +234,14 @@ void main() {
   group('lists', () {
     Future<void> add(WidgetTester t, String item) async {
       await t.enterText(field, item);
-      await t.tap(find.byTooltip('Add item'));
+      await t.tap(find.text('Add'));
+      await t.pump();
+    }
+
+    Future<void> delete(WidgetTester t, Finder item) async {
+      await t.tap(item);
+      await t.pump();
+      await t.tap(find.byTooltip('Delete item'));
       await t.pump();
     }
 
@@ -265,8 +265,7 @@ void main() {
         final original = List.of(property.value as List);
         final changes = await pumpEditor(t, property);
         await add(t, item);
-        await t.tap(find.byIcon(Icons.delete).first);
-        await t.pump();
+        await delete(t, find.byType(ChoiceChip).first);
         final added = item == 'c' ? 'c' : num.parse(item);
         expect(changes, [
           [...original, added],
@@ -283,20 +282,20 @@ void main() {
       await t.pump();
       expect(text(t), '2');
       await t.enterText(field, '20');
-      await t.tap(find.byTooltip('Change item'));
+      await t.tap(find.text('Change'));
       await t.pump();
       expect(changes, [
         [1, 20, 3],
       ]);
       expect(text(t), '');
-      expect(find.byTooltip('Add item'), findsOneWidget);
+      expect(find.text('Add'), findsOneWidget);
     });
 
     testWidgets('tapping an item again cancels changing it', (t) async {
       final changes = await pumpEditor(t, prop<List<int>>('p', [1, 2]));
-      await t.tap(find.byType(InputChip).first);
+      await t.tap(find.byType(ChoiceChip).first);
       await t.pump();
-      await t.tap(find.byType(InputChip).first);
+      await t.tap(find.byType(ChoiceChip).first);
       await t.pump();
       expect(text(t), '');
       await add(t, '3');
@@ -310,24 +309,20 @@ void main() {
         t,
         prop<List<String>>('p', ['a', 'b', 'a']),
       );
-      await t.tap(find.byIcon(Icons.delete).last);
+      await delete(t, find.byType(ChoiceChip).last);
       expect(changes, [
         ['a', 'b'],
       ]);
     });
 
     testWidgets('can be null, empty or filled', (t) async {
-      final changes = await pumpEditor(t, prop<List<int>?>('p', [1]));
-      await t.tap(find.byType(NullableButton));
-      await t.pump();
-      expect(find.byType(InputChip), findsNothing);
+      final changes = await pumpEditor(t, prop<List<int>?>('p', null));
       expect(find.text('null'), findsOneWidget);
       await add(t, '5');
-      await t.tap(find.byIcon(Icons.delete).last);
-      await t.pump();
-      expect(find.text('0 items'), findsOneWidget);
+      expect(find.text('null'), findsNothing);
+      await delete(t, find.text('5'));
+      expect(find.text('No items'), findsOneWidget);
       expect(changes, [
-        null,
         [5],
         <int>[],
       ]);
@@ -338,12 +333,11 @@ void main() {
         t,
         prop<Float32List>('p', Float32List(1536)),
       );
-      expect(find.text('1536 items'), findsOneWidget);
-      expect(find.byType(InputChip), findsNWidgets(50));
+      expect(find.byType(ChoiceChip), findsNWidgets(50));
       await t.ensureVisible(find.text('1486 more'));
       await t.tap(find.text('1486 more'));
       await t.pump();
-      expect(find.byType(InputChip), findsNWidgets(250));
+      expect(find.byType(ChoiceChip), findsNWidgets(250));
       await add(t, '1');
       expect(changes.single, hasLength(1537));
     });

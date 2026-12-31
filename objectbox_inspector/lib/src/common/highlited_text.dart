@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:objectbox_inspector/src/common/inspector_theme.dart';
 
+/// Marks every occurrence of [highlight] in [text], ignoring case.
 class HighlightedText extends StatelessWidget {
   final String text;
-  final String? highlight;
+  final String highlight;
   final TextStyle? style;
 
   const HighlightedText({
@@ -14,66 +16,30 @@ class HighlightedText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (highlight == null || highlight!.isEmpty) {
-      return Text(text, style: style);
-    }
-
-    final cs = Theme.of(context).colorScheme;
-    final allCharacters = text.split('');
-    final ranges = text.highlightIndexes(highlight!);
-    final children = <TextSpan>[];
-
-    for (var i = 0; i < allCharacters.length; i++) {
-      final char = allCharacters[i];
-      if (ranges.any((e) => e.start <= i && e.end > i)) {
-        children.add(
-          TextSpan(
-            text: char,
-            style: style?.copyWith(
-              color: cs.primary,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-        );
-      } else {
-        children.add(TextSpan(text: char, style: style));
-      }
-    }
-    return RichText(text: TextSpan(children: children));
-  }
-}
-
-class _HighlightRange {
-  final int start;
-  final int end;
-
-  _HighlightRange({required this.start, required this.end});
-
-  @override
-  String toString() {
-    return 'HighlightRange(start: $start, end: $end)';
-  }
-}
-
-extension _HighlightIndexes on String {
-  List<_HighlightRange> highlightIndexes(String highlight) {
-    final memo = <_HighlightRange>[];
-    var copy = toLowerCase();
-    final highlightCopy = highlight.toLowerCase();
-
-    while (copy.isNotEmpty) {
-      final index = copy.indexOf(highlightCopy);
-      if (index == -1) break;
-      final actualIndex = length - copy.length + index;
-      memo.add(
-        _HighlightRange(
-          start: actualIndex,
-          end: actualIndex + highlight.length,
-        ),
+    final mark = TextStyle(
+      backgroundColor: InspectorColors.of(context).searchMatch,
+    );
+    final spans = <TextSpan>[];
+    if (highlight.isEmpty) {
+      spans.add(TextSpan(text: text));
+    } else {
+      text.splitMapJoin(
+        RegExp(RegExp.escape(highlight), caseSensitive: false),
+        onMatch: (match) {
+          spans.add(TextSpan(text: match[0], style: mark));
+          return '';
+        },
+        onNonMatch: (rest) {
+          if (rest.isNotEmpty) spans.add(TextSpan(text: rest));
+          return '';
+        },
       );
-      copy = copy.substring(index + highlight.length);
     }
-
-    return memo;
+    return Text.rich(
+      TextSpan(children: spans),
+      style: style,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
   }
 }

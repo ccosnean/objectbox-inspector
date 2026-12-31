@@ -75,6 +75,27 @@ extension PropertyType on InspectableProperty {
     };
   }
 
+  /// The type and its limits, such as "Unsigned byte, 0 to 255".
+  String get typeLabel {
+    final stored = storedAs;
+    final format = numberFormat;
+    var label = switch (stored) {
+      null => type,
+      ObjectBoxType.stringVector => 'List of String',
+      ObjectBoxType.flex => 'Flex, as JSON',
+      ObjectBoxType.date || ObjectBoxType.dateUtc => 'Date',
+      ObjectBoxType.dateNano || ObjectBoxType.dateNanoUtc => 'DateNano',
+      _ when dartType.endsWith('List') => dartType,
+      _ => stored.name.replaceFirst('Vector', ' vector'),
+    };
+    if (isUnsigned && label != dartType) label = 'unsigned $label';
+    if (stored != null) label = label[0].toUpperCase() + label.substring(1);
+    if (label.startsWith('Date')) {
+      label += isUtcDate ? ', UTC' : ', local time';
+    }
+    return [label, if (format?.hint case final hint?) hint].join(', ');
+  }
+
   /// Turns [items] into a list of the type of this property.
   List toTypedList(List items) => switch (dartType) {
     'Int8List' => Int8List.fromList(items.cast()),

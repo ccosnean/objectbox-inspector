@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:objectbox_inspector/src/box/edit/buttons/nullable_button.dart';
 
 class StringPropertyEditor extends StatefulWidget {
-  final bool isNullable;
   final String? initialValue;
   final ValueChanged<String?> onChanged;
 
   const StringPropertyEditor({
     super.key,
     this.initialValue,
-    this.isNullable = false,
     required this.onChanged,
   });
 
@@ -18,75 +15,44 @@ class StringPropertyEditor extends StatefulWidget {
 }
 
 class _StringPropertyEditorState extends State<StringPropertyEditor> {
-  late TextEditingController textController;
-  bool isNull = false;
+  late final controller = TextEditingController(text: widget.initialValue);
+  late bool isNull = widget.initialValue == null;
 
   @override
-  void initState() {
-    super.initState();
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
-    textController = TextEditingController(text: widget.initialValue);
-    isNull = widget.initialValue == null;
+  void _onChanged(String text) {
+    widget.onChanged(text);
+    // An empty text is not null.
+    setState(() => isNull = false);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(
-          child: TextFormField(
-            controller: textController,
-            maxLines: 6,
-            minLines: 1,
-            autofocus: true,
-            onChanged: (value) {
-              widget.onChanged(value);
-              setState(() {
-                isNull = false;
-              });
-            },
-            decoration: InputDecoration(
-              hintText: isNull ? 'null' : null,
-              border: const OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-              ),
-              suffixIcon: IconButton(
-                onPressed: () {
-                  textController.clear();
-                  widget.onChanged('');
-                  setState(() {
-                    isNull = false;
-                  });
-                },
-                icon: const Icon(Icons.clear),
-              ),
-            ),
-          ),
-        ),
-        if (widget.isNullable)
-          Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: NullableButton(
-              isNull: isNull,
-              onPressed: () {
-                textController.clear();
-                FocusScope.of(context).unfocus();
-                widget.onChanged(null);
-                setState(() {
-                  isNull = true;
-                });
-              },
-            ),
-          ),
-      ],
+    return TextFormField(
+      controller: controller,
+      maxLines: 6,
+      minLines: 1,
+      autofocus: true,
+      style: const TextStyle(fontSize: 16),
+      onChanged: _onChanged,
+      decoration: InputDecoration(
+        hintText: isNull ? 'null' : 'Empty text',
+        suffixIcon:
+            controller.text.isEmpty
+                ? null
+                : IconButton(
+                  onPressed: () {
+                    controller.clear();
+                    _onChanged('');
+                  },
+                  tooltip: 'Clear',
+                  icon: const Icon(Icons.clear),
+                ),
+      ),
     );
-  }
-
-  @override
-  void dispose() {
-    textController.dispose();
-    super.dispose();
   }
 }
