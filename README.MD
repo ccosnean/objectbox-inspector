@@ -13,3 +13,24 @@ To release new version:
 
 NOTE:
     Keep the versions between `objectbox_inspector` & `objectbox_inspector_generator` the same.
+
+Pushing the tag runs all tests, publishes both packages to pub.dev, and then creates a GitHub release with the changelog entries of this version. Nothing is published if a test fails, or if a package does not have this version in its `pubspec.yaml` and `CHANGELOG.md`.
+
+## Tests
+
+```bash
+(cd objectbox_inspector && flutter test)
+(cd objectbox_inspector_generator && dart test)
+# With a real ObjectBox store, needs the native library:
+(cd example && flutter pub get && ../tool/fetch_objectbox_lib.sh && flutter test)
+```
+
+Tests named `KNOWN BUG: ...` pin down behaviour that is wrong today. When you fix the bug, change the expectation and drop the prefix.
+
+## New ObjectBox versions
+
+The "Watch ObjectBox" workflow tests the packages against the latest stable and prerelease ObjectBox every week. It keeps an issue labeled `objectbox-upgrade` open while a stable version is excluded or fails, or a prerelease fails. To check a version yourself:
+
+```bash
+tool/test_against_objectbox.sh 5.3.2
+```

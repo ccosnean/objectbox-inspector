@@ -20,6 +20,8 @@ dependencies:
     path: ../objectbox_inspector/
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   freezed: 3.2.3
   json_serializable: ^6.11.1
   flutter_lints: ^4.0.0
