@@ -14,7 +14,7 @@ To release new version:
 NOTE:
     Keep the versions between `objectbox_inspector` & `objectbox_inspector_generator` the same.
 
-Pushing the tag runs all tests first, and publishes both packages only if they pass.
+Pushing the tag runs all tests, publishes both packages to pub.dev, and then creates a GitHub release with the changelog entries of this version. Nothing is published if a test fails, or if a package does not have this version in its `pubspec.yaml` and `CHANGELOG.md`.
 
 ## Tests
 
